@@ -1,0 +1,20 @@
+{
+ "domaene": "bredbaandoverblik.dk",
+ "navn": "Bredbåndoverblik",
+ "ejer": "Emil Rostgaard",
+ "firma": "Emro Media",
+ "cvr": "46727533",
+ "kontakt": "kontakt@bredbaandoverblik.dk",
+ "bbk": {
+  "aar": 2026,
+  "kilde": "Digitaliseringsstyrelsen, Bredbåndskortlægning 2026",
+  "adresser_mio": 2.45
+ },
+ "soestersider": {
+  "fiber": "https://fibernetoverblik.dk/",
+  "5g": "https://5goverblik.dk/",
+  "mobil": "https://telemobil.dk/"
+ },
+ "tjekditnet_api": false,
+ "data_verificeret": true
+}

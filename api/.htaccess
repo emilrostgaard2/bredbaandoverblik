@@ -1,0 +1,5 @@
+# Kun udbydere.php må kaldes udefra. config.php og cache er lukket.
+<FilesMatch "^(config\.php)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 403 ^/api/cache/

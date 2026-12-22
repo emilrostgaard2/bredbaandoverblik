@@ -1,0 +1,22 @@
+# Bygget HTML og genererede filer (bygges af workflowet, som søstersiderne)
+/index.html
+/404.html
+/*/index.html
+/sitemap.xml
+/robots.txt
+/.htaccess
+/favicon.svg
+/data/_faq.json
+/data/_tilbud.json
+/assets/daekning.json
+/assets/og/
+/assets/css/site.min.css
+/assets/bredbaand-postnumre.csv
+/assets/bredbaand-kommuner.csv
+# Adressedata (ca. 25 MB) genereres af adressedata.yml og uploades direkte
+/assets/adr/
+# Hemmeligheder og cache på serveren
+/api/config.php
+/api/cache/
+/_raw_logo/
+__pycache__/

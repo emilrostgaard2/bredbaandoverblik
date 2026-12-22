@@ -1,0 +1,7036 @@
+{
+"_om": "Daglige priser fra Adtractions bredbåndsfeed, alle teknologier. Målingerne til og med 21. december 2026 er overført fra telemobil.dk's prishistorik (samme feed). build.py skriver dagens måling ind.",
+"maalinger": [
+{
+"dato": "2026-11-08",
+"priser": {
+"bb-891414": {
+"pris": 299,
+"intro": 99,
+"mdr": 2,
+"tek": "5g",
+"udbyder": "cbb"
+},
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-09",
+"priser": {
+"bb-891414": {
+"pris": 299,
+"intro": 99,
+"mdr": 2,
+"tek": "5g",
+"udbyder": "cbb"
+},
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-10",
+"priser": {
+"bb-891414": {
+"pris": 299,
+"intro": 99,
+"mdr": 2,
+"tek": "5g",
+"udbyder": "cbb"
+},
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-11",
+"priser": {
+"bb-891414": {
+"pris": 299,
+"intro": 99,
+"mdr": 2,
+"tek": "5g",
+"udbyder": "cbb"
+},
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-12",
+"priser": {
+"bb-891414": {
+"pris": 299,
+"intro": 99,
+"mdr": 2,
+"tek": "5g",
+"udbyder": "cbb"
+},
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-13",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-14",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-15",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-16",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-17",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-18",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-19",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-20",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-21",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-22",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-23",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-24",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-25",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-26",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-27",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-28",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-29",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-11-30",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-123843": {
+"pris": 319,
+"intro": 169,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-1238431": {
+"pris": 349,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-01",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-02",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-03",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-04",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-05",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-06",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-07",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-08",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-09",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-10",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-11",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-12",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-13",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-14",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 199,
+"mdr": 12,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-15",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-16",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-17",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-18",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-19",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-20",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+},
+{
+"dato": "2026-12-21",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "3-internet"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
+}
+]
+}

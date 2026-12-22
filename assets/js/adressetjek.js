@@ -1,0 +1,426 @@
+/* bredbaandoverblik.dk, adressetjek med alle teknologier. Bygget på adressetjekket fra fibernetoverblik.dk.
+   1) Hastigheder pr. adresse: Bredbåndskortlægningen, delt op pr. postnummer (/assets/adr/p/)
+      med et vejindeks pr. to bogstaver (/assets/adr/v/). Opslaget sker i browseren.
+      Profil: [fiber ned, fiber op, kabel ned, kabel op, xDSL ned, mobil ned, mobil op, fast trådløst ned]
+   2) Selskaber på adressen (når data-api="1"): adressens id sendes til /api/udbydere.php, som
+      spørger Digitaliseringsstyrelsens officielle API. Ingen scraping. */
+(function () {
+var cache = {};
+var instanser = [];
+function init(rod) {
+  var felt = rod.querySelector(".adr-felt input");
+  if (!felt) return;
+  var liste = rod.querySelector(".adr-felt ul");
+  var tabel = rod.getAttribute("data-mode") === "tabel";
+  var res = tabel ? rod.querySelector(".tab-adr-res") : rod.querySelector(".adr-resultat");
+  var knap = rod.querySelector(".adr-knap");
+  var api = rod.getAttribute("data-api") === "1";
+  var valgt = null, aktiv = -1, forslag = [], forslagId = 0, opslagId = 0;
+
+  function hent(url) {
+    if (!cache[url]) {
+      cache[url] = fetch(url).then(function (r) {
+        if (r.status === 404) return null;
+        if (!r.ok) { delete cache[url]; throw new Error(r.status); }
+        return r.json();
+      });
+    }
+    return cache[url];
+  }
+  function noegle(s) {
+    s = s.toLowerCase().replace(/æ/g, "ae").replace(/ø/g, "oe").replace(/å/g, "aa")
+      .replace(/é/g, "e").replace(/ü/g, "u").replace(/ö/g, "oe").replace(/ä/g, "ae").replace(/[^a-z0-9]/g, "");
+    return (s.slice(0, 2) + "__").slice(0, 2);
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function kr(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function naturlig(a, b) { return a.localeCompare(b, "da", { numeric: true }); }
+  function navnNoegle(s) { return String(s).toLowerCase().replace(/[^a-z0-9æøå]/g, ""); }
+
+  function vis(items) {
+    forslag = items; aktiv = -1;
+    if (!items.length) { liste.hidden = true; felt.setAttribute("aria-expanded", "false"); return; }
+    liste.removeAttribute("data-hint");
+    liste.innerHTML = items.map(function (x, i) { return '<li role="option" id="adr-o' + i + '" data-i="' + i + '">' + x.html + "</li>"; }).join("");
+    liste.hidden = false; felt.setAttribute("aria-expanded", "true");
+  }
+  function vaelgFoerste() {
+    if (!forslag.length) return false;
+    var ps = {}; forslag.forEach(function (x) { ps[x.p || (valgt && valgt.p)] = 1; });
+    if (forslag.length > 1 && Object.keys(ps).length > 1) {
+      liste.setAttribute("data-hint", "Vejen findes flere steder. Vælg dit postnummer:");
+      liste.hidden = false; felt.focus(); return true;
+    }
+    vaelg(forslag[0]); return true;
+  }
+  function marker(i) {
+    aktiv = i;
+    liste.querySelectorAll("li").forEach(function (li, j) { li.classList.toggle("on", j === i); });
+    if (i >= 0) felt.setAttribute("aria-activedescendant", "adr-o" + i); else felt.removeAttribute("aria-activedescendant");
+  }
+  function besked(html) { res.innerHTML = '<p class="svar-k" style="font-size:15px">' + html + "</p>"; res.hidden = false; }
+  function fejl() {
+    vis([]);
+    besked('Adressedata kunne ikke hentes lige nu. Prøv igen om lidt, eller slå adressen op på ' +
+      '<a href="https://tjekditnet.dk/" target="_blank" rel="noopener">tjekditnet.dk</a>.');
+  }
+
+  /* Husnummer og evt. etage/dør. Kortlægningen gælder hele opgangen, så etagen bruges kun i visningen. */
+  var HUS = /^\s*(\d+)\s?([A-Za-zÆØÅæøå](?![A-Za-zÆØÅæøå]))?/;
+  var ETAGE = /^[\s,]*((?:st|kl|\d{1,2})\.?\s*(?:th|tv|mf|\d{1,3})?\.?)(?=[\s,]|$)/i;
+  var etage = "", auto = false;
+  function husDel(rest) {
+    var m = rest.match(HUS);
+    if (!m) { etage = ""; return null; }
+    var e2 = rest.slice(m[0].length).replace(/\b\d{4}\b.*$/, "").match(ETAGE);
+    etage = e2 ? e2[1].replace(/\s+/g, " ").trim() : "";
+    return (m[1] + (m[2] || "")).toUpperCase();
+  }
+  function adrTekst(vej, hus, p, k) { return vej + " " + hus + (etage ? ", " + etage : "") + ", " + p + " " + k; }
+
+  function vejForslag(tekst) {
+    var del = tekst.replace(/,.*$/, "").replace(/\s+\d.*$/, "").trim();
+    if (del.length < 2) return vis([]);
+    var pnr = (tekst.match(/\b(\d{4})\b/) || [])[1];
+    var hus = husDel(tekst.replace(/^[^\d]*/, "").length ? tekst.slice(tekst.indexOf(del) + del.length) : "");
+    var mit = ++forslagId;
+    hent("/assets/adr/v/" + noegle(del) + ".json").then(function (veje) {
+      if (mit !== forslagId) return;
+      var l = del.toLowerCase(), ud = [];
+      (veje || []).forEach(function (v) {
+        var navn = v[0].toLowerCase();
+        if (navn.indexOf(l) !== 0) return;
+        v[1].forEach(function (pk) {
+          if (pnr && pk[0] !== pnr) return;
+          ud.push({ type: "vej", vej: v[0], p: pk[0], k: pk[1], eksakt: navn === l, html: "<b>" + esc(v[0]) + "</b><span>" + pk[0] + " " + esc(pk[1]) + "</span>" });
+        });
+      });
+      ud.sort(function (a, b) { return (b.eksakt - a.eksakt) || a.vej.length - b.vej.length || naturlig(a.vej, b.vej) || naturlig(a.p, b.p); });
+      if (!ud.length) { vis([]); return besked("Jeg fandt ingen vej, der starter med »" + esc(del) + "«. Tjek stavningen, eller skriv vejnavnet uden husnummer."); }
+      if (!hus) return vis(ud.slice(0, 8));
+      // Husnummer skrevet: vis hele adresser i hvert postnummer, hvor nummeret findes
+      var kand = ud.filter(function (x) { return x.eksakt; }); if (!kand.length) kand = ud;
+      var lt = tekst.toLowerCase();
+      var by = kand.filter(function (x) { return lt.indexOf(x.k.toLowerCase()) > del.length; });
+      if (by.length) kand = by;
+      kand = kand.slice(0, 8);
+      Promise.all(kand.map(function (x) {
+        return hent("/assets/adr/p/" + x.p + ".json").then(function (d) {
+          var hl = d ? husListe(d, x.vej) : [];
+          return hl.filter(function (h) { return h.hus.toUpperCase() === hus; }).concat(
+                 hl.filter(function (h) { return h.hus.toUpperCase() !== hus && h.hus.toUpperCase().indexOf(hus) === 0; })).slice(0, 3)
+            .map(function (h) { return { type: "hus", vej: x.vej, p: x.p, k: x.k, h: h,
+              html: "<b>" + esc(x.vej) + " " + esc(h.hus) + (etage ? ", " + esc(etage) : "") + "</b><span>" + x.p + " " + esc(x.k) + "</span>" }; });
+        }).catch(function () { return []; });
+      })).then(function (lister) {
+        if (mit !== forslagId) return;
+        var alle = [].concat.apply([], lister);
+        if (auto) { auto = false; if (alle.length) return vaelg(alle[0]); }
+        vis(alle.length ? alle.slice(0, 8) : ud.slice(0, 8));
+        if (!alle.length) besked("<b>" + esc(del) + " " + esc(hus) + "</b> står ikke i Bredbåndskortlægningen. Vælg vejen på listen, eller slå adressen op på " +
+          '<a href="https://tjekditnet.dk/" target="_blank" rel="noopener">tjekditnet.dk</a>.');
+      });
+    }).catch(fejl);
+  }
+  function husListe(d, vejnavn) {
+    var v = d.v.filter(function (x) { return x[0] === (vejnavn || valgt.vej); })[0];
+    if (!v) return [];
+    return v[1].split(" ").map(function (h, i) { var j = h.lastIndexOf(":"); return { hus: h.slice(0, j), prof: +h.slice(j + 1), i: i }; });
+  }
+  function husForslag(tekst) {
+    var rest = husDel(tekst.slice(valgt.vej.length)) || "";
+    var mit = ++forslagId;
+    hent("/assets/adr/p/" + valgt.p + ".json").then(function (d) {
+      if (mit !== forslagId) return;
+      var hus = husListe(d).sort(function (a, b) { return naturlig(a.hus, b.hus); });
+      var lig = hus.filter(function (h) { return h.hus.toUpperCase() === rest; });
+      var ud = lig.concat(hus.filter(function (h) { return !rest || (h.hus.toUpperCase() !== rest && h.hus.toUpperCase().indexOf(rest) === 0); })).slice(0, 8).map(function (h) {
+        return { type: "hus", h: h, html: "<b>" + esc(valgt.vej) + " " + esc(h.hus) + (etage ? ", " + esc(etage) : "") + "</b><span>" + valgt.p + " " + esc(valgt.k) + "</span>" };
+      });
+      vis(ud);
+      if (!ud.length && rest) {
+        besked("<b>" + esc(valgt.vej) + " " + esc(rest) + ", " + valgt.p + "</b> står ikke i Bredbåndskortlægningen. " +
+          "Nummeret kan være nyt. Slå adressen op på " +
+          '<a href="https://tjekditnet.dk/" target="_blank" rel="noopener">tjekditnet.dk</a>, eller spørg udbyderen.');
+      }
+    }).catch(fejl);
+  }
+  function opdater() {
+    var t = felt.value;
+    if (valgt && t.indexOf(valgt.vej) === 0 && (!/\b\d{4}\b/.test(t) || t.indexOf(valgt.p) >= 0)) return husForslag(t);
+    valgt = null; vejForslag(t);
+  }
+  function faerdig() {
+    forslagId++; vis([]);
+    rod.querySelector(".adr-felt").classList.add("valgt");
+    felt.blur();
+    if (!tabel && window.innerWidth < 980) setTimeout(function () { res.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+  }
+  function vaelg(x) {
+    if (!x) return;
+    if (x.type === "vej") {
+      var skrevet = felt.value.replace(/\b\d{4}\b.*$/, "");
+      var hus = husDel(skrevet.replace(/,\s*$/, "").slice(skrevet.toLowerCase().indexOf(x.vej.toLowerCase()) >= 0 ? x.vej.length : skrevet.replace(/\s+\d.*$/, "").length));
+      valgt = { vej: x.vej, p: x.p, k: x.k };
+      felt.value = x.vej + " " + (hus || ""); felt.focus();
+      if (!hus) return husForslag(felt.value);
+      hent("/assets/adr/p/" + valgt.p + ".json").then(function (d) {
+        var h = husListe(d).filter(function (y) { return y.hus.toUpperCase() === hus; })[0];
+        if (h) { felt.value = adrTekst(valgt.vej, h.hus, valgt.p, valgt.k); faerdig(); resultat(d.f[h.prof], h, d); }
+        else husForslag(felt.value);
+      }).catch(fejl);
+    } else {
+      if (x.vej) valgt = { vej: x.vej, p: x.p, k: x.k };
+      felt.value = adrTekst(valgt.vej, x.h.hus, valgt.p, valgt.k);
+      faerdig();
+      hent("/assets/adr/p/" + valgt.p + ".json").then(function (d) { resultat(d.f[x.h.prof], x.h, d); }).catch(fejl);
+    }
+  }
+
+  function kortAdr(tekst) { return '<p class="svar-a">' + esc(felt.value) + "<i>" + tekst + "</i></p>"; }
+
+  /* Postnummeret i tal, regnet ud fra samme kortlægning */
+  function statistik(d) {
+    var n = 0, fi = 0, ka = 0, to = 0;
+    d.v.forEach(function (v) {
+      v[1].split(" ").forEach(function (hs) {
+        var f = d.f[+hs.slice(hs.lastIndexOf(":") + 1)];
+        n++; if (f[0] > 0) fi++; if (f[2] > 0) ka++;
+        if ((f[0] > 0) + (f[2] > 0) + (f[4] > 0) > 1) to++;
+      });
+    });
+    return { n: n, fi: fi, ka: ka, to: to };
+  }
+  function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
+
+  var uden = [];
+  try { uden = JSON.parse(rod.getAttribute("data-uden") || "[]"); } catch (e) {}
+  var reduceretBev = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var TEKNO = [
+    { n: "Fiber", ned: 0, op: 1, t: ["fiber"] }, { n: "Kabel", ned: 2, op: 3, t: ["coax"] },
+    { n: "Mobilt bredbånd", ned: 5, op: 6, t: ["5g", "4g"] }, { n: "DSL", ned: 4, op: -1, t: ["dsl"] },
+    { n: "Fast trådløst", ned: 7, op: -1, t: [] }];
+  function tkNavn(r) { return r.querySelector(".tek").textContent; }
+
+  /* Resultatkortets linjer: højeste hastighed og billigste tilbud pr. teknologi. */
+  function tekLinjer(f, r) {
+    var maks = 1; TEKNO.forEach(function (k) { maks = Math.max(maks, f[k.ned] || 0, k.op < 0 ? 0 : f[k.op] || 0); });
+    var b = function (v) { return Math.max(1, 100 * v / maks).toFixed(1); };
+    return TEKNO.map(function (k) {
+      var ned = f[k.ned] || 0, op = k.op < 0 ? 0 : f[k.op] || 0;
+      if (!ned) return '<li class="tk-r nej"><span class="tk-n"><b>' + k.n + '</b><span>Ikke registreret på adressen</span></span><span class="tk-b"></span><span class="tk-p"></span></li>';
+      var o = r ? r.rader.filter(function (x) { return k.t.indexOf(x.getAttribute("data-t")) >= 0; }) : [];
+      return '<li class="tk-r"><span class="tk-n"><b>' + k.n + "</b><span>" + (k.n === "Mobilt bredbånd" ? "4G eller 5G, målt udendørs" : k.n === "DSL" ? "Lukkes frem til 2029" : k.n === "Kabel" ? "Via antennestikket" : k.n === "Fiber" ? "Via fiberboks" : "Via antenne på huset") + '</span></span><span class="tk-b">' +
+        '<span class="tk-s"><i style="width:' + b(ned) + '%"></i><em class="tal">' + kr(ned) + " ned</em></span>" +
+        (op ? '<span class="tk-s op"><i style="width:' + b(op) + '%"></i><em class="tal">' + kr(op) + " op</em></span>" : "") + '</span><span class="tk-p">' +
+        (o.length ? "<b>" + kr(+o[0].getAttribute("data-aar")) + " kr.</b><span>første år hos " + esc(o[0].getAttribute("data-udbyder")) + "</span>" : "<b>Ingen tilbud</b><span>i sammenligningen</span>") + "</span></li>";
+    }).join("");
+  }
+  function gange(a, b) { var x = a / b; return x >= 10 ? kr(x) : String(Math.round(x * 10) / 10).replace(".", ","); }
+  /* Et kort råd, der kun gengiver forholdet mellem tallene. Det kårer ingen teknologi. */
+  function raad(f, r) {
+    var fi = f[0], ka = f[2], x = f[4], m = f[5], t = [], bil = {};
+    if (r) r.rader.forEach(function (o) { var k = o.getAttribute("data-t"); k = k === "4g" ? "5g" : k; if (!bil[k]) bil[k] = +o.getAttribute("data-aar"); });
+    if (fi && ka) {
+      if (ka > fi) t.push("<b>Kabel henter " + gange(ka, fi) + " gange så hurtigt som fiber her.</b>" + (f[1] > f[3] && f[3] ? " Til gengæld sender fiber " + gange(f[1], f[3]) + " gange så hurtigt." : ""));
+      else if (fi > ka) t.push("<b>Fiber henter " + gange(fi, ka) + " gange så hurtigt som kabel her.</b>" + (f[1] && f[3] ? " Upload er " + gange(f[1], f[3]) + " gange så høj." : ""));
+      else t.push("<b>Fiber og kabel henter lige hurtigt her.</b>" + (f[1] > f[3] && f[3] ? " Fiber sender " + gange(f[1], f[3]) + " gange så hurtigt." : ""));
+      if (bil.fiber && bil.coax && bil.fiber !== bil.coax) t.push("Det billigste " + (bil.coax < bil.fiber ? "kabeltilbud" : "fibertilbud") + " koster " + kr(Math.abs(bil.fiber - bil.coax)) + " kr. mindre det første år.");
+    } else if (fi || ka) {
+      var v = fi || ka, n = fi ? "Fiber" : "Kabel";
+      t.push("<b>" + n + " er den eneste hurtige forbindelse i væggen her.</b>" + (m ? (v > m ? " Den når " + gange(v, m) + " gange så højt som mobilt bredbånd." : " Mobilt bredbånd står til samme eller højere hastighed udendørs.") : ""));
+    } else if (x) t.push("<b>DSL er den eneste forbindelse i væggen her, og kobbernettet lukkes frem til 2029.</b>" + (m > x ? " Mobilt bredbånd står til " + gange(m, x) + " gange så høj hastighed." : ""));
+    else t.push("<b>Der er hverken fiber, kabel eller DSL registreret her.</b>" + (f[7] ? " Fast trådløst bredbånd står til " + kr(f[7]) + " Mbit/s, og mobilt bredbånd til " + kr(m) + "." : m ? " Mobilt bredbånd står til " + kr(m) + " Mbit/s udendørs." : ""));
+    return t.join(" ");
+  }
+
+  /* Gennemgang af udbydere: billigste tilbud hos hver, der passer til en teknologi på adressen. */
+  function udbydere(r) {
+    var m = {}, orden = [];
+    r.alleRader.forEach(function (x) { var u = x.getAttribute("data-udbyder"); if (!m[u]) { m[u] = { rk: x, n: 0, bedst: null, tek: {} }; orden.push(u); } });
+    r.rader.forEach(function (x) { var o = m[x.getAttribute("data-udbyder")]; o.n++; o.tek[tkNavn(x)] = 1; if (!o.bedst) o.bedst = x; });
+    orden.sort(function (a, b) {
+      var x = m[a].bedst, y = m[b].bedst; if (!x || !y) return (x ? 0 : 1) - (y ? 0 : 1);
+      return +x.getAttribute("data-aar") - +y.getAttribute("data-aar") || (+y.getAttribute("data-prov")) - (+x.getAttribute("data-prov"));
+    });
+    return orden.map(function (u) {
+      var o = m[u], lg = o.rk.querySelector(".r-logo img");
+      var logo = lg ? '<img src="' + lg.getAttribute("src") + '" alt="' + esc(u) + '" style="height:' + Math.round((+lg.getAttribute("height") || 22) * 0.86) + 'px;width:auto">' : "<b>" + esc(u) + "</b>";
+      if (!o.bedst) return '<li class="ud-nej"><span class="ud-ik" aria-hidden="true"></span><span class="ud-l">' + logo + '</span><span class="ud-t">Sælger ikke noget, jeg kender til, der passer her</span></li>';
+      var a = o.bedst.querySelector(".r-knap a"), lnk = a ? a.cloneNode(true) : null;
+      if (lnk) lnk.textContent = lnk.classList.contains("knap-alm") ? "Gå til" : "Se tilbud";
+      return '<li><span class="ud-ik" aria-hidden="true"></span><span class="ud-l">' + logo + '</span><span class="ud-t"><b>' + kr(+o.bedst.getAttribute("data-aar")) +
+        " kr.</b> første år<small>" + Object.keys(o.tek).join(", ") + " · " + o.n + " tilbud</small></span>" + (lnk ? '<span class="ud-k">' + lnk.outerHTML + "</span>" : "") + "</li>";
+    }).join("") + uden.map(function (x) {
+      return '<li class="ud-nej"><span class="ud-ik" aria-hidden="true"></span><span class="ud-l"><b>' + esc(x.n) + '</b></span><span class="ud-t">Viser kun pris efter adresse. <a href="' + esc(x.u) + '" target="_blank" rel="noopener">Slå op hos ' + esc(x.n) + "</a></span></li>";
+    }).join("");
+  }
+  function gennemgaa(boks, n) {
+    var li = boks.querySelectorAll(".ud-liste li"), st = boks.querySelector(".ud-status");
+    var tekst = n + " udbydere gennemgået";
+    if (reduceretBev) { li.forEach(function (x) { x.classList.add("ok"); }); st.textContent = tekst; boks.classList.add("faerdig"); return; }
+    li.forEach(function (x, i) { setTimeout(function () { x.classList.add("ok"); }, 260 + i * 170); });
+    setTimeout(function () { st.textContent = tekst; boks.classList.add("faerdig"); }, 260 + li.length * 170);
+  }
+
+  function resultat(f, h, d, stille) {
+    if (!stille) instanser.forEach(function (x) { if (x.felt !== felt) x.modtag(felt.value, valgt, f, h, d); });
+    var r = window.bboSaetAdr ? window.bboSaetAdr(f) : null;
+    if (tabel) return tabelResultat(f, r);
+    var id = ++opslagId, st = statistik(d);
+    var antal = TEKNO.filter(function (k) { return f[k.ned] > 0; }).length;
+    var nu = r ? r.rader.length : 0, us = r ? new Set(r.alleRader.map(function (x) { return x.getAttribute("data-udbyder"); })).size + uden.length : 0;
+    res.innerHTML = '<div class="tk-h"><div><p class="svar-a">' + esc(felt.value) + '</p><p class="svar-t serif">' + antal + " af 5 teknologier kan leveres her</p></div>" +
+      '<p class="svar-r">' + raad(f, r) + '</p></div><ul class="tk-l">' + tekLinjer(f, r) + "</ul>" +
+      '<p class="nabo">I ' + valgt.p + " " + esc(valgt.k) + " kan " + pct(st.fi, st.n) + " % af " + kr(st.n) + " adresser få fiber, " + pct(st.ka, st.n) + " % kabel, og " + pct(st.to, st.n) + " % har mindst to faste teknologier.</p>" +
+      '<p class="svar-k">Mbit/s fra Digitaliseringsstyrelsens Bredbåndskortlægning. ' + (etage ? "Den gælder hele opgangen, så etage og dør ændrer ikke tallene. " : "") + "Prisen er det billigste tilbud med teknologien. Udbyderen skal bekræfte, at den leverer til dig.</p>" +
+      '<div class="res-knap"><a class="knap" href="#t1">Se de ' + nu + ' tilbud, der passer</a><button type="button" class="knap knap-alm del-knap">Del resultatet</button></div><div class="del-boks" hidden></div>' +
+      '<details class="ud-d"' + (window.innerWidth > 980 ? " open" : "") + '><summary class="ud-s">Udbyder for udbyder</summary><div class="ud"><p class="ud-h"><span class="ud-status">Gennemgår ' + us + ' udbydere …</span></p><ol class="ud-liste">' + (r ? udbydere(r) : "") + "</ol></div></details>" +
+      '<div class="adr-selsk"></div>';
+    res.hidden = false;
+    res.classList.remove("ny"); void res.offsetWidth; res.classList.add("ny");
+    var ub = res.querySelector(".ud"); if (ub) gennemgaa(ub, us);
+    try { history.replaceState(null, "", "#adr=" + encodeURIComponent(felt.value)); } catch (e) {}
+    res.querySelector(".del-knap").addEventListener("click", function () { del(antal, nu, r && r.rader[0]); });
+    visStik(nu, r && r.rader[0]);
+    if (api) selskaber(id, h);
+  }
+
+  function tabelResultat(f, r) {
+    var l = TEKNO.filter(function (k) { return f[k.ned] > 0; }).map(function (k) { return k.n.toLowerCase().replace("dsl", "DSL") + " " + kr(f[k.ned]); });
+    res.innerHTML = "<b>" + esc(felt.value) + "</b>: " + (l.length ? l.join(", ") + " Mbit/s." : "ingen teknologier registreret.") +
+      (r ? " <b>" + r.rader.length + " af " + r.alleRader.length + "</b> tilbud passer." : "");
+    res.classList.toggle("nej", !l.length); res.hidden = false;
+  }
+  instanser.push({
+    felt: felt,
+    modtag: function (tekst, v, f, h, d) {
+      felt.value = tekst; valgt = v; vis([]);
+      rod.querySelector(".adr-felt").classList.add("valgt");
+      if (tabel) tabelResultat(f, null); else resultat(f, h, d, true);
+    }
+  });
+
+  /* Del resultatet: adressen står efter # og sendes derfor ikke til serveren. */
+  function del(antal, n, b) {
+    var url = location.origin + "/#adr=" + encodeURIComponent(felt.value);
+    var titel = antal + " slags bredbånd kan leveres på " + felt.value.replace(/,.*$/, "");
+    var tekst = titel + ". " + n + " tilbud passer" + (b ? ", billigst " + b.getAttribute("data-udbyder") + " med " + kr(+b.getAttribute("data-aar")) + " kr. første år" : "") + ".";
+    if (navigator.share && window.matchMedia("(pointer:coarse)").matches) {
+      navigator.share({ title: titel, text: tekst, url: url }).catch(function () {});
+      return;
+    }
+    var boks = res.querySelector(".del-boks");
+    boks.innerHTML = '<p class="del-h">Del opslaget</p><div class="del-lnk"><input type="text" readonly value="' + esc(url) + '" aria-label="Link til opslaget"><button type="button" class="knap del-kop">Kopiér</button></div>' +
+      '<div class="del-k"><a href="sms:?&body=' + encodeURIComponent(tekst + " " + url) + '">SMS</a><a href="mailto:?subject=' + encodeURIComponent(titel) + "&body=" + encodeURIComponent(tekst + "\n\n" + url) + '">Mail</a></div>' +
+      '<div class="del-prev"><b>' + esc(titel) + "</b><span>" + esc(tekst) + " · bredbaandoverblik.dk</span></div>" +
+      '<p class="svar-k">Den, der åbner linket, ser samme opslag. Adressen står efter # og når derfor aldrig serveren.</p>';
+    boks.hidden = false;
+    boks.querySelector(".del-kop").addEventListener("click", function () {
+      var i = boks.querySelector("input"), k = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).catch(function () { i.select(); document.execCommand("copy"); })
+        .then(function () { k.textContent = "Kopieret ✓"; });
+    });
+  }
+
+  var stik = null;
+  function visStik(n, b) {
+    if (tabel) return;
+    if (!stik) {
+      stik = document.createElement("div"); stik.className = "stik";
+      document.body.appendChild(stik); document.body.classList.add("har-stik");
+      // Bjælken vises kun, når resultatkortet og tabellen er ude af syne
+      if ("IntersectionObserver" in window) {
+        var synlige = new Set();
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (x) { if (x.isIntersecting) synlige.add(x.target); else synlige.delete(x.target); });
+          stik.classList.toggle("skjul", synlige.size > 0);
+        });
+        io.observe(res);
+        var t = document.getElementById("t1"); if (t) io.observe(t);
+      }
+    }
+    stik.innerHTML = "<span>" + (b ? "Billigst her: <b>" + esc(b.getAttribute("data-udbyder")) + "</b> " + kr(+b.getAttribute("data-aar")) + " kr." : "Ingen tilbud passer") + "</span><a href=\"#t1\">Se " + n + "</a>";
+    stik.classList.add("on");
+  }
+
+  function selskaber(id, h) {
+    var boks = res.querySelector(".adr-selsk");
+    boks.innerHTML = "<p>Henter udbydere på adressen fra Digitaliseringsstyrelsen …</p>";
+    hent("/assets/adr/i/" + valgt.p + ".json").then(function (ids) {
+      var linje = ids && ids[valgt.vej];
+      var aid = linje ? linje.split(" ")[h.i] : null;
+      if (!aid) throw new Error("id");
+      if (aid.length === 32) aid = aid.slice(0, 8) + "-" + aid.slice(8, 12) + "-" + aid.slice(12, 16) + "-" + aid.slice(16, 20) + "-" + aid.slice(20);
+      return fetch("/api/udbydere.php?id=" + encodeURIComponent(aid)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    }).then(function (d) {
+      if (id !== opslagId) return;
+      var navne = (d && d.udbydere) || [];
+      if (!navne.length) { boks.innerHTML = "<p>Digitaliseringsstyrelsen viser ingen udbydere til private på adressen.</p>"; return; }
+      var noegler = navne.map(navnNoegle);
+      document.querySelectorAll("tr[data-tilbud]").forEach(function (r) {
+        var u = navnNoegle(r.getAttribute("data-udbyder"));
+        var ja = noegler.some(function (n) { return n.indexOf(u) === 0 || u.indexOf(n) === 0; });
+        r.classList.toggle("leverer", ja);
+        var m = r.querySelector(".lev-maerke");
+        if (ja && !m) { r.querySelector(".r-navn").insertAdjacentHTML("beforeend", '<span class="lev-maerke">Leverer til adressen</span>'); }
+        if (!ja && m) m.remove();
+      });
+      boks.innerHTML = "<p><b>" + navne.length + " udbydere leverer til private på adressen:</b></p><ul class=\"adr-sel\">" +
+        navne.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul><p>Kilde: Digitaliseringsstyrelsen, tjekditnet.dk, opslag " + esc(d.dato || "") + ". Mærket »Leverer til adressen« i tabellen viser dem, der er på listen.</p>";
+      boks.querySelectorAll(".adr-sel li").forEach(function (li) {
+        var n = navnNoegle(li.textContent);
+        var fundet = Array.prototype.some.call(document.querySelectorAll("tr[data-tilbud]"), function (r) {
+          var u = navnNoegle(r.getAttribute("data-udbyder")); return n.indexOf(u) === 0 || u.indexOf(n) === 0;
+        });
+        if (fundet) li.className = "med";
+      });
+    }).catch(function () {
+      if (id === opslagId) boks.innerHTML = '<p>Udbyderne på adressen kunne ikke hentes lige nu. Se dem under »Find udbyder« på <a href="https://tjekditnet.dk/" target="_blank" rel="noopener">tjekditnet.dk</a>.</p>';
+    });
+  }
+
+  /* Skrivemaskine i feltet, så det er tydeligt, hvad man skal gøre */
+  var eks = [];
+  try { eks = JSON.parse(felt.getAttribute("data-eksempler")); } catch (e) {}
+  var stop = false;
+  function skriv(i, pos, slet) {
+    if (stop || felt.value) return;
+    var t = eks[i % eks.length];
+    if (!slet) {
+      felt.setAttribute("placeholder", t.slice(0, pos + 1));
+      if (pos + 1 < t.length) return setTimeout(function () { skriv(i, pos + 1, false); }, 60);
+      return setTimeout(function () { skriv(i, t.length, true); }, 1600);
+    }
+    felt.setAttribute("placeholder", t.slice(0, pos - 1));
+    if (pos - 1 > 0) return setTimeout(function () { skriv(i, pos - 1, true); }, 25);
+    setTimeout(function () { skriv(i + 1, 0, false); }, 300);
+  }
+  var reduceret = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!tabel && eks.length && !reduceret) setTimeout(function () { skriv(0, 0, false); }, 700);
+  felt.addEventListener("focus", function () { stop = true; felt.setAttribute("placeholder", "Fx Vindegade 57, 5000 Odense"); });
+
+  felt.addEventListener("input", function () { rod.querySelector(".adr-felt").classList.remove("valgt"); opdater(); });
+  felt.addEventListener("keydown", function (e) {
+    if (liste.hidden) { if (e.key === "Enter") { e.preventDefault(); opdater(); } return; }
+    if (e.key === "ArrowDown") { e.preventDefault(); marker(Math.min(aktiv + 1, forslag.length - 1)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); marker(Math.max(aktiv - 1, 0)); }
+    else if (e.key === "Enter") { e.preventDefault(); if (aktiv >= 0) vaelg(forslag[aktiv]); else vaelgFoerste(); }
+    else if (e.key === "Escape") vis([]);
+  });
+  liste.addEventListener("mousedown", function (e) { var li = e.target.closest("li"); if (!li) return; e.preventDefault(); vaelg(forslag[+li.getAttribute("data-i")]); });
+  knap.addEventListener("click", function () { if (aktiv >= 0) return vaelg(forslag[aktiv]); if (vaelgFoerste()) return; felt.focus(); opdater(); });
+  document.addEventListener("click", function (e) { if (!rod.querySelector(".adr-felt").contains(e.target)) vis([]); });
+  function fraLink() {
+    if (!/^#adr=/.test(location.hash)) return;
+    try {
+      var t = decodeURIComponent(location.hash.slice(5));
+      if (t === felt.value && rod.querySelector(".adr-felt").classList.contains("valgt")) return;
+      felt.value = t; auto = true; stop = true; valgt = null; vejForslag(t);
+    } catch (e) {}
+  }
+  if (!tabel) { fraLink(); window.addEventListener("hashchange", fraLink); }
+}
+document.querySelectorAll(".adr").forEach(init);
+})();

@@ -1,0 +1,626 @@
+{
+ "_om": "'fakta' er delt pr. teknologi, fordi router og levering er forskellig for fiber, kabel og 5G. Kun oplysninger fra selskabets egen side, med url og dato. 'side' giver selskabet sin egen underside.",
+ "selskaber": [
+  {
+   "slug": "hiper",
+   "navn": "Hiper",
+   "logo": "hiper.svg",
+   "hjemmeside": "https://www.hiper.dk/",
+   "provision": true,
+   "net_kilde": {
+    "url": "https://www.hiper.dk/bredbaand",
+    "aflaest": "2026-12-22"
+   },
+   "net_priser": [
+    {
+     "net": "TDC NET",
+     "priser": [
+      [
+       1000,
+       1000,
+       399,
+       true
+      ],
+      [
+       100,
+       100,
+       359,
+       true
+      ]
+     ]
+    },
+    {
+     "net": "Sinal",
+     "priser": [
+      [
+       1000,
+       1000,
+       499,
+       false
+      ],
+      [
+       100,
+       100,
+       439,
+       false
+      ]
+     ]
+    },
+    {
+     "net": "Nord Energi",
+     "priser": [
+      [
+       1000,
+       1000,
+       379,
+       false
+      ],
+      [
+       100,
+       100,
+       319,
+       false
+      ]
+     ]
+    },
+    {
+     "net": "Fibia",
+     "priser": [
+      [
+       1000,
+       1000,
+       429,
+       false
+      ],
+      [
+       100,
+       100,
+       369,
+       false
+      ]
+     ]
+    },
+    {
+     "net": "Energi Fyn",
+     "priser": [
+      [
+       1000,
+       1000,
+       409,
+       false
+      ],
+      [
+       100,
+       100,
+       369,
+       false
+      ]
+     ]
+    },
+    {
+     "net": "Thy-Mors Energi",
+     "priser": [
+      [
+       1000,
+       1000,
+       399,
+       false
+      ],
+      [
+       100,
+       100,
+       319,
+       false
+      ]
+     ]
+    },
+    {
+     "net": "GlobalConnect",
+     "priser": [
+      [
+       1000,
+       1000,
+       329,
+       true
+      ]
+     ]
+    },
+    {
+     "net": "SEF",
+     "priser": [
+      [
+       1000,
+       1000,
+       399,
+       false
+      ],
+      [
+       100,
+       100,
+       379,
+       false
+      ]
+     ]
+    },
+    {
+     "net": "RAH",
+     "priser": [
+      [
+       1000,
+       1000,
+       419,
+       false
+      ],
+      [
+       100,
+       100,
+       379,
+       false
+      ]
+     ]
+    }
+   ],
+   "gebyrer": {
+    "kilde": "https://www.hiper.dk/bredbaand",
+    "aflaest": "2026-12-21",
+    "linjer": [
+     [
+      "Oprettelse af fiber (inkl. afsendelse af udstyr)",
+      "299 kr."
+     ],
+     [
+      "Ekstra gravemeter ved etablering af fiber",
+      "450 kr. pr. meter"
+     ],
+     [
+      "Indvendig installation af fiberboks",
+      "1.650 kr."
+     ],
+     [
+      "Indvendig kabeltræk",
+      "2.750 kr."
+     ],
+     [
+      "Teknikerbesøg",
+      "699 kr."
+     ],
+     [
+      "Flyttegebyr, fiber",
+      "299 kr."
+     ]
+    ]
+   },
+   "fakta": {
+    "fiber": {
+     "router": "Zyxel-router med det bedste fibernet",
+     "oprettelse": "Tilslutning, oprettelse og forsendelse 0 kr.",
+     "kundeservice": "Telefon man–fre 9–13, chat man–fre 9–21 og weekend 9–16",
+     "url": "https://www.hiper.dk/bredbaand",
+     "aflaest": "2026-12-21"
+    },
+    "5g": {
+     "router": "Trådløs wifi-lånerouter",
+     "data": "Fri data",
+     "levering": "Oprettelse og forsendelse 0 kr.",
+     "hastighed": "Op til 1000/100 Mbit/s",
+     "ekstra": "Hiper skriver, at 5G-hastigheden bygger på udendørs dækning og påvirkes af terræn og bebyggelse",
+     "url": "https://www.hiper.dk/bredbaand",
+     "aflaest": "2026-12-21"
+    },
+    "coax": {
+     "router": "Sagemcom-router med i prisen, 2,4 og 5 GHz",
+     "opsigelse": null,
+     "levering": "Ingen gravning. Skal stikket opdateres, betaler Hiper teknikeren",
+     "kundeservice": "Telefon man–fre 9–13, chat man–fre 9–21 og weekend 9–16",
+     "url": "https://www.hiper.dk/bredbaand/hybridfiber",
+     "aflaest": "2026-12-22"
+    }
+   },
+   "gebyrer_coax": {
+    "kilde": "https://www.hiper.dk/bredbaand",
+    "aflaest": "2026-12-22",
+    "linjer": [
+     [
+      "Oprettelse af HybridFiber",
+      "0 kr."
+     ],
+     [
+      "Forgæves teknikerbesøg",
+      "699 kr."
+     ],
+     [
+      "Flyttegebyr, HybridFiber",
+      "99 kr."
+     ],
+     [
+      "Skift til nyt produkt, HybridFiber",
+      "99 kr."
+     ],
+     [
+      "Genåbning efter rykkerlukning",
+      "199 kr."
+     ]
+    ]
+   },
+   "side": true
+  },
+  {
+   "slug": "ewii",
+   "navn": "EWII",
+   "logo": "ewii.svg",
+   "hjemmeside": "https://www.ewii.dk/",
+   "provision": true,
+   "net": [
+    "EnergiFyn",
+    "Fibia",
+    "GlobalConnect",
+    "Mes",
+    "Nord Energi",
+    "Sinal",
+    "RAH",
+    "SEF",
+    "TDC NET",
+    "Thy-Mors Fibernet"
+   ],
+   "net_kilde": {
+    "url": "https://www.ewii.dk/privat/internet/fibernet/fibernet-priser/",
+    "aflaest": "2026-12-21"
+   },
+   "gebyrer": {
+    "kilde": "https://www.ewii.dk/privat/internet/fibernet/fibernet-priser/",
+    "aflaest": "2026-12-21",
+    "linjer": [
+     [
+      "Oprettelse",
+      "0 kr."
+     ],
+     [
+      "Etablering til nærmeste husmur, højst 30 meter, og tilslutning af fiberboks",
+      "Med i prisen"
+     ],
+     [
+      "Forsendelse af wifi-udstyr, Fiber 100",
+      "99 kr."
+     ],
+     [
+      "Opsigelse",
+      "1 måned"
+     ]
+    ]
+   },
+   "fakta": {
+    "fiber": {
+     "opsigelse": "1 måneds varsel uden gebyr",
+     "fast_ip": "Fast IP-adresse 39 kr./md. og 99 kr. i oprettelse",
+     "wifi": "Standard Wifi og sikkerhedspakke (100 Mbit/s), Premium Wifi og sikkerhedspakke (1000 Mbit/s)",
+     "url": "https://www.ewii.dk/privat/internet/fibernet/fibernet-priser/",
+     "aflaest": "2026-12-21"
+    },
+    "coax": {
+     "router": "Sagemcom-router med i prisen",
+     "opsigelse": "1 måneds varsel uden gebyr",
+     "levering": "2–3 hverdage. Gratis tekniker, hvis stikket skal opdateres til DOCSIS 3.1",
+     "kundeservice": "Telefon 70 55 55 55",
+     "url": "https://www.ewii.dk/privat/internet/internet-via-kabel-tv/",
+     "aflaest": "2026-12-22"
+    }
+   },
+   "side": true
+  },
+  {
+   "slug": "waoo",
+   "navn": "Waoo",
+   "logo": "waoo.svg",
+   "hjemmeside": "https://www.waoo.dk/",
+   "provision": false,
+   "net": [
+    "Fibia"
+   ],
+   "net_note": "Waoo skriver ved priserne, at de gælder Waoo-produkter udbudt af Fibia.",
+   "net_kilde": {
+    "url": "https://www.waoo.dk/privat/fibernet/",
+    "aflaest": "2026-12-21"
+   },
+   "gebyrer": {
+    "kilde": "https://www.waoo.dk/privat/fibernet/",
+    "aflaest": "2026-12-21",
+    "linjer": [
+     [
+      "Oprettelse",
+      "0 kr."
+     ],
+     [
+      "Binding",
+      "Ingen, opsigelse med en måneds varsel"
+     ]
+    ]
+   },
+   "logo_skala": 1.45,
+   "fakta": {
+    "fiber": {
+     "router": "WiFi-router inkluderet",
+     "opsigelse": "1 måneds varsel",
+     "ekstra_wifi": "Smart WiFi Enhed 25 kr./md., WiFi FullService 49 kr./md.",
+     "fast_ip": "Fast IP kan købes, højst én pr. husstand, afhænger af energiselskabet",
+     "url": "https://www.waoo.dk/privat/fibernet/",
+     "aflaest": "2026-12-21"
+    }
+   },
+   "side": false
+  },
+  {
+   "slug": "bornfiber",
+   "navn": "BornFiber",
+   "logo": "bornfiber.webp",
+   "hjemmeside": "https://bornfiber.dk/",
+   "provision": true,
+   "net": [
+    "BornFiber"
+   ],
+   "net_kilde": {
+    "url": "https://bornfiber.dk/internetudbydere/",
+    "aflaest": "2026-12-21"
+   },
+   "gebyrer": {
+    "kilde": "https://bornfiber.dk/priser-og-gebyrer/",
+    "aflaest": "2026-12-21",
+    "linjer": [
+     [
+      "Installation",
+      "1.995 kr."
+     ],
+     [
+      "Ekstra gravning",
+      "625 kr. pr. meter"
+     ],
+     [
+      "Aktivering af eksisterende installation",
+      "495 kr."
+     ],
+     [
+      "Teknikerbesøg",
+      "995 kr."
+     ],
+     [
+      "Flytning af bredbåndsabonnement",
+      "195 kr."
+     ]
+    ]
+   },
+   "logo_skala": 1.9,
+   "fakta": {
+    "fiber": {
+     "wifi": "Wifi 6",
+     "opsigelse": "1 måneds varsel",
+     "kundeservice": "Man–tors 9–16, fre 9–15.30",
+     "etablering": "Gravearbejde op til 30 m fra stikledningen",
+     "url": "https://bornfiber.dk/bredbaand/",
+     "aflaest": "2026-12-21"
+    }
+   },
+   "side": false
+  },
+  {
+   "slug": "norlys",
+   "navn": "Norlys",
+   "logo": "norlys.svg",
+   "hjemmeside": "https://norlys.dk/",
+   "provision": true,
+   "fakta": {
+    "fiber": {
+     "router": "Gratis wifi-router til låns",
+     "oprettelse": "0 kr.",
+     "levering": "Routeren kommer få dage efter bestilling",
+     "url": "https://shop.norlys.dk/internet/",
+     "aflaest": "2026-12-21"
+    },
+    "5g": {
+     "router": "Lånerouter med i prisen",
+     "opsigelse": "1 måneds opsigelse efter bindingen",
+     "levering": "14 dages fortrydelsesret",
+     "hastighed": "Op til 700 Mbit/s",
+     "ekstra": "30 kr. samlerabat om måneden med mobilabonnement hos Norlys. Introprisen gælder til og med 31. januar 2027",
+     "url": "https://shop.norlys.dk/internet/5g-internet/",
+     "aflaest": "2026-12-21"
+    },
+    "coax": {
+     "router": "Gratis wifi-router til låns",
+     "kundeservice": null,
+     "url": "https://shop.norlys.dk/internet/",
+     "aflaest": "2026-12-22"
+    }
+   },
+   "note_pris": "Norlys viser den endelige pris og hastighed, når du har skrevet din adresse. På forsiden af butikken står der gratis oprettelse.",
+   "side": true
+  },
+  {
+   "slug": "yousee",
+   "navn": "YouSee",
+   "logo": "yousee.svg",
+   "hjemmeside": "https://yousee.dk/",
+   "provision": true,
+   "fakta": {
+    "coax": {
+     "router": "Router med indbygget sikkerhedsløsning",
+     "ekstra_wifi": "YouSee Mesh kan købes til",
+     "url": "https://yousee.dk/shop/internet",
+     "aflaest": "2026-12-22"
+    }
+   },
+   "note_pris": "YouSee viser først den endelige pris og oprettelsen, når du har skrevet din adresse.",
+   "side": true
+  },
+  {
+   "slug": "fastspeed",
+   "navn": "Fastspeed",
+   "logo": "fastspeed.webp",
+   "hjemmeside": "https://fastspeed.dk/",
+   "provision": false,
+   "fakta": {
+    "fiber": {
+     "router": "Icotera wifi 6-router med i prisen",
+     "wifi": "Wifi 6",
+     "levering": "Inden for én dag, hvis der er fiber i forvejen og du giver afkald på fortrydelsesretten. Ny installation tager cirka 3 uger, op til 6 uger",
+     "telefon": "89 87 37 00",
+     "url": "https://fastspeed.dk/fibernet/",
+     "aflaest": "2026-12-21"
+    },
+    "coax": {
+     "router": "Router med i prisen",
+     "levering": "Du betaler først, når du går online",
+     "kundeservice": "Telefon 89 87 37 00",
+     "url": "https://fastspeed.dk/bredbaand/",
+     "aflaest": "2026-12-22"
+    }
+   },
+   "side": true
+  },
+  {
+   "slug": "oister",
+   "navn": "Oister",
+   "logo": "oister.svg",
+   "logo_skala": 1.2,
+   "hjemmeside": "https://www.oister.dk/",
+   "provision": true,
+   "fakta": {
+    "5g": {
+     "router": "Lånerouter, sendes retur ved opsigelse",
+     "data": "Fri data",
+     "levering": "Returfragt for routeren er betalt af Oister",
+     "hastighed": "25-954 Mbit/s ned og 23-94 Mbit/s op ved udendørs brug",
+     "ekstra": "Tilbuddet gælder til og med 4. januar 2027",
+     "url": "https://www.oister.dk/internet/5g/",
+     "aflaest": "2026-12-21"
+    }
+   },
+   "side": false
+  },
+  {
+   "slug": "3",
+   "navn": "3",
+   "logo": "3.svg",
+   "logo_skala": 1.5,
+   "hjemmeside": "https://www.3.dk/",
+   "provision": true,
+   "fakta": {
+    "5g": {
+     "router": "Gratis lånerouter",
+     "data": "Ubegrænset data",
+     "levering": "Bestil i dag, online i morgen",
+     "hastighed": "25-954 Mbit/s ned og 23-94 Mbit/s op ved udendørs brug",
+     "ekstra": "30 dages tilfredshedsgaranti. Tilbuddet gælder ved nyoprettelse til og med 27. december 2026",
+     "url": "https://www.3.dk/internet/3internet/kampagne",
+     "aflaest": "2026-12-21"
+    }
+   },
+   "side": false
+  },
+  {
+   "slug": "eesy",
+   "navn": "eesy",
+   "logo": "eesy.svg",
+   "logo_skala": 1.0,
+   "hjemmeside": "https://eesy.dk/",
+   "provision": true,
+   "net": "TDC NET",
+   "fakta": {
+    "5g": {
+     "router": "5G-lånerouter",
+     "data": "Ubegrænset data",
+     "ekstra": "eesy skriver, at nettet dækker 99,7 % af Danmark med 5G",
+     "url": "https://eesy.dk/rabat/5g-internet",
+     "aflaest": "2026-12-21"
+    }
+   },
+   "side": false
+  },
+  {
+   "slug": "callme",
+   "navn": "Call me",
+   "logo": "callme.svg",
+   "logo_skala": 1.05,
+   "hjemmeside": "https://www.callme.dk/",
+   "provision": true,
+   "fakta": {
+    "5g": {
+     "router": "Trådløs lånerouter til 0 kr.",
+     "levering": "Call me skriver, at du er online på 5 minutter",
+     "hastighed": "Vises efter adresse",
+     "ekstra": "30 kr. rabat om måneden, hvis du også har mobilabonnement hos Call me",
+     "url": "https://www.callme.dk/abonnementer/bredbaand/",
+     "aflaest": "2026-12-21"
+    }
+   },
+   "note_pris": "Call me viser først den endelige pris og hastighed efter et adresseopslag.",
+   "side": false
+  },
+  {
+   "slug": "telmore",
+   "navn": "Telmore",
+   "logo": "telmore.svg",
+   "logo_skala": 0.72,
+   "hjemmeside": "https://www.telmore.dk/",
+   "provision": true,
+   "fakta": {
+    "5g": {
+     "router": "5G-lånerouter",
+     "data": "Fri data",
+     "opsigelse": "Du skal selv opsige dit nuværende internet",
+     "hastighed": "Op til 1.000 Mbit/s",
+     "ekstra": "Introprisen gælder kun nye internetkunder",
+     "url": "https://www.telmore.dk/internet-5g-affiliate",
+     "aflaest": "2026-12-21"
+    }
+   },
+   "side": false
+  },
+  {
+   "slug": "duka",
+   "navn": "Duka",
+   "logo": "duka.svg",
+   "logo_skala": 1.5,
+   "hjemmeside": "https://www.dukatale.dk/",
+   "provision": true,
+   "fakta": {
+    "5g": {
+     "data": "Fri data",
+     "kundeservice": "77 34 18 18",
+     "ekstra": "Duka skriver: ingen binding og ingen gebyrer",
+     "url": "https://www.dukatale.dk/internetabonnementer",
+     "aflaest": "2026-12-21"
+    }
+   },
+   "side": false
+  },
+  {
+   "slug": "dansknet",
+   "navn": "DanskNet",
+   "logo": null,
+   "hjemmeside": "https://dansknet.dk/",
+   "provision": false,
+   "fakta": {
+    "dsl": {
+     "kundeservice": "Telefon 46 90 88 88, man–tors 9–11.30 og 12–16, fre til 15.30",
+     "ekstra": "Ingen forbrugsgrænser",
+     "url": "https://dansknet.dk/bredband",
+     "aflaest": "2026-12-22"
+    }
+   },
+   "side": false
+  }
+ ],
+ "uden_offentlig_pris": [
+  {
+   "navn": "Telenor",
+   "url": "https://www.telenor.dk/shop/internet/",
+   "aflaest": "2026-12-21",
+   "note": "Viser først priser, når du har skrevet din adresse."
+  },
+  {
+   "navn": "Altibox",
+   "url": "https://www.altibox.dk/internet/fibernet",
+   "aflaest": "2026-12-21",
+   "note": "Viser først fiberpriser efter et adresseopslag."
+  }
+ ]
+}

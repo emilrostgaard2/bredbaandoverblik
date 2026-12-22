@@ -1,0 +1,102 @@
+name: Upload bredbaandoverblik.dk til Simply
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 4,16 * * *'
+  workflow_dispatch:
+concurrency:
+  group: deploy-bredbaandoverblik
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Hent bredbåndstilbud fra Adtraction, alle teknologier
+        env:
+          ADTRACTION_CHANNEL_ID: ${{ secrets.ADTRACTION_CHANNEL_ID }}
+        # Fejler feedet, bygges siden med gårsdagens tilbud.
+        continue-on-error: true
+        run: python3 _build/bredbaand.py
+
+      - name: Pillow til delebilleder
+        run: pip install -q pillow
+
+      - name: Byg siderne
+        run: python3 _build/build.py
+
+      - name: Validér
+        run: python3 _build/validate.py
+
+      - name: Skriv API-nøgle til serveren (ikke i git)
+        env:
+          UID_: ${{ secrets.TJEKDITNET_UID }}
+        run: |
+          if [ -n "$UID_" ]; then
+            printf '<?php\n$TJEKDITNET_UID = %s;\n' "$(python3 -c 'import json,os;print(json.dumps(os.environ["UID_"]))')" > api/config.php
+          fi
+
+      - name: Upload med lftp
+        timeout-minutes: 20
+        env:
+          SERVER: ${{ secrets.FTP_SERVER }}
+          BRUGER: ${{ secrets.FTP_USERNAME }}
+          KODE: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y lftp
+          lftp -c "
+            set ftp:ssl-allow no; set ftp:passive-mode true;
+            set net:max-retries 2; set net:timeout 20;
+            set mirror:parallel-transfer-count 3; set xfer:clobber true;
+            open -u '$BRUGER','$KODE' '$SERVER';
+            mirror --reverse --only-newer --verbose=1 \
+              --exclude '^[.]git/' --exclude '^[.]github/' --exclude '^_build/' --exclude '^data/' \
+              --exclude '^assets/adr/' --exclude '^api/cache/' \
+              --exclude '^[.]gitignore' --exclude-glob '*.md' \
+              ./ public_html/;
+          "
+
+      - name: Gem tilbud, prishistorik og sidedatoer i repoet
+        run: |
+          git config user.name "bredbaandoverblik-bot"
+          git config user.email "bot@bredbaandoverblik.dk"
+          cp data/bredbaand.json /tmp/bb.json
+          cp data/prishistorik.json /tmp/ph.json
+          for forsoeg in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main
+            cp /tmp/bb.json data/bredbaand.json
+            python3 - <<'PY'
+          import json
+          ny = json.load(open("/tmp/ph.json")); gl = json.load(open("data/prishistorik.json"))
+          d = {m["dato"]: m for m in gl["maalinger"]}; d.update({m["dato"]: m for m in ny["maalinger"]})
+          ny["maalinger"] = [d[k] for k in sorted(d)]
+          json.dump(ny, open("data/prishistorik.json", "w"), ensure_ascii=False, indent=0)
+          PY
+            git add data/bredbaand.json data/prishistorik.json data/sidedatoer.json
+            git diff --staged --quiet && exit 0
+            git commit -m "Tilbud og prishistorik opdateret $(date -u +%Y-%m-%d\ %H:%M)"
+            git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+
+      # Sidst, så tilbud og historik er gemt, også hvis fx certifikatet til et nyt domæne mangler
+      - name: Tjek live, 200, 301 og 404
+        run: |
+          sleep 10
+          fejl=0
+          tjek() { k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$1"); echo "$1 $k"; [ "$k" = "$2" ] || fejl=1; }
+          B=https://bredbaandoverblik.dk
+          for u in / /billigt-bredbaand/ /bredbaand-uden-binding/ /kabel-bredbaand/ /bredbaand-udbydere/ /hvilket-bredbaand/ /hiper-bredbaand/ /yousee-bredbaand/ /norlys-bredbaand/ /ewii-bredbaand/ /fastspeed-bredbaand/ /om-siden/ /privatliv/ /sitemap.xml /robots.txt /favicon.ico /assets/css/site.min.css /assets/daekning.json; do tjek "$B$u" 200; done
+          tjek "$B/coax-bredbaand/" 301
+          tjek "http://bredbaandoverblik.dk/" 301
+          tjek "$B/findes-ikke/" 404
+          exit $fejl

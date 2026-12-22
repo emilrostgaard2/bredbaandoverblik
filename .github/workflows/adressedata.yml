@@ -1,0 +1,67 @@
+name: Adressedata
+# Henter Digitaliseringsstyrelsens officielle dataudtræk (hastigheder udbudt til private),
+# bygger assets/adr/ og uploader det direkte. Data ligger ikke i git.
+on:
+  workflow_dispatch:
+    inputs:
+      csv_url:
+        description: "URL til CSV-filen fra tjekditnet.dk → Dataudtræk"
+        default: "https://tjekditnet.dk/sites/default/files/2026-11/Udbudt_privat_inkl_mobil_nov_2026.csv"
+  push:
+    branches: [main]
+    paths: ['_build/adressedata/**']
+permissions:
+  contents: write
+jobs:
+  byg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CSV_URL: ${{ inputs.csv_url || 'https://tjekditnet.dk/sites/default/files/2026-11/Udbudt_privat_inkl_mobil_nov_2026.csv' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # tjekditnet.dk svarer 401 til GitHubs servere. Så bruges telemobil.dk's
+      # adressedata (Bredbåndskortlægningen 2026, samme kilde) uden adresse-id.
+      # Vil du have adresse-id med: hent CSV'en i din browser, læg den som
+      # release-fil i dette lager, og kør workflowet med dens URL.
+      - name: Hent dataudtrækket
+        id: csv
+        continue-on-error: true
+        run: curl -fSL --retry 2 -o /tmp/udbudt.csv "$CSV_URL" && ls -la /tmp/udbudt.csv
+      - name: Byg adressedata fra dataudtrækket
+        if: steps.csv.outcome == 'success'
+        run: |
+          python3 _build/adressedata/1_postnumre.py /tmp/udbudt.csv assets/adr
+          python3 _build/adressedata/2_vejindeks.py assets/adr/p assets/adr/v
+      - name: Brug telemobil.dk's adressedata
+        if: steps.csv.outcome != 'success'
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/emilrostgaard2/mobilabonnement /tmp/tm
+          git -C /tmp/tm sparse-checkout set assets/adr
+          mkdir -p assets && rm -rf assets/adr && cp -r /tmp/tm/assets/adr assets/adr
+      - name: Tjek at data er komplet
+        run: test $(ls assets/adr/p | wc -l) -gt 1000 && du -sh assets/adr
+      - name: Dækning pr. teknologi og postnummer
+        run: |
+          python3 _build/adressedata/3_daekning.py assets/adr data/daekning.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/daekning.json
+          git diff --cached --quiet || (git commit -m "Dækning opdateret fra adressedata" && git pull --rebase -q && git push)
+      - name: Upload med lftp
+        timeout-minutes: 45
+        env:
+          SERVER: ${{ secrets.FTP_SERVER }}
+          BRUGER: ${{ secrets.FTP_USERNAME }}
+          KODE: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y lftp
+          lftp -c "
+            set ftp:ssl-allow no; set ftp:passive-mode true; set net:max-retries 3;
+            set mirror:parallel-transfer-count 4;
+            open -u '$BRUGER','$KODE' '$SERVER';
+            mirror --reverse --ignore-time --delete --verbose=1 assets/adr/ public_html/assets/adr/;
+          "

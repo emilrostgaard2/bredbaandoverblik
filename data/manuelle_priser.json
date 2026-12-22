@@ -1,0 +1,387 @@
+{
+ "_om": "Samme regler som på søstersiderne. 'tilbud': hele tilbud fra selskaber eller produkter uden for feedet. 'rettelser': retter feedet, når selskabets egen side siger noget andet. Hver post har kilde, url, aflaest, udloeber (14 dage) og robot_tekst. Robotten forlænger kun poster, den kan bekræfte, og vækker aldrig udløbne.",
+ "tilbud": [
+  {
+   "id": "waoo-fibia-100",
+   "udbyder": "waoo",
+   "udbyder_navn": "Waoo",
+   "navn": "Waoo Fiber 100",
+   "teknologi": "fiber",
+   "ned": 100,
+   "op": 100,
+   "pris": 359,
+   "intro_pris": null,
+   "intro_mdr": 0,
+   "oprettelse": 0,
+   "binding": 0,
+   "net": "Fibia",
+   "fordele": [],
+   "betingelse": "Prisen gælder Waoo på Fibias fibernet.",
+   "link": "https://www.waoo.dk/privat/fibernet/",
+   "provision": false,
+   "kilde": "waoo.dk",
+   "url": "https://www.waoo.dk/privat/fibernet/",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "robot_tekst": [
+    "100/100",
+    "359"
+   ]
+  },
+  {
+   "id": "waoo-fibia-500",
+   "udbyder": "waoo",
+   "udbyder_navn": "Waoo",
+   "navn": "Waoo Fiber 500",
+   "teknologi": "fiber",
+   "ned": 500,
+   "op": 500,
+   "pris": 379,
+   "intro_pris": null,
+   "intro_mdr": 0,
+   "oprettelse": 0,
+   "binding": 0,
+   "net": "Fibia",
+   "fordele": [],
+   "betingelse": "Prisen gælder Waoo på Fibias fibernet.",
+   "link": "https://www.waoo.dk/privat/fibernet/",
+   "provision": false,
+   "kilde": "waoo.dk",
+   "url": "https://www.waoo.dk/privat/fibernet/",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "robot_tekst": [
+    "500/500",
+    "379"
+   ]
+  },
+  {
+   "id": "waoo-fibia-1000",
+   "udbyder": "waoo",
+   "udbyder_navn": "Waoo",
+   "navn": "Waoo Fiber 1000",
+   "teknologi": "fiber",
+   "ned": 1000,
+   "op": 1000,
+   "pris": 399,
+   "intro_pris": null,
+   "intro_mdr": 0,
+   "oprettelse": 0,
+   "binding": 0,
+   "net": "Fibia",
+   "fordele": [],
+   "betingelse": "Prisen gælder Waoo på Fibias fibernet.",
+   "link": "https://www.waoo.dk/privat/fibernet/",
+   "provision": false,
+   "kilde": "waoo.dk",
+   "url": "https://www.waoo.dk/privat/fibernet/",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "robot_tekst": [
+    "1000/1000",
+    "399"
+   ]
+  },
+  {
+   "id": "fastspeed-fiber-1000",
+   "udbyder": "fastspeed",
+   "udbyder_navn": "Fastspeed",
+   "navn": "Fibernet 1000/1000",
+   "teknologi": "fiber",
+   "ned": 1000,
+   "op": 1000,
+   "pris": 299,
+   "intro_pris": 99,
+   "intro_mdr": 6,
+   "oprettelse": 0,
+   "binding": 6,
+   "net": null,
+   "fordele": [
+    "Router og oprettelse er med i prisen"
+   ],
+   "betingelse": "Fastspeed skriver »fra« om begge priser og at tilbuddet gælder nye kunder på udvalgte fiberadresser.",
+   "link": "https://fastspeed.dk/fibernet/",
+   "provision": false,
+   "kilde": "fastspeed.dk",
+   "url": "https://fastspeed.dk/fibernet/",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "robot_tekst": [
+    "1000/1000",
+    "99 kr",
+    "299 kr",
+    "6 mdr"
+   ]
+  },
+  {
+   "id": "fastspeed-coax-2000",
+   "udbyder": "fastspeed",
+   "udbyder_navn": "Fastspeed",
+   "navn": "Bredbånd 2000/500",
+   "teknologi": "coax",
+   "ned": 2000,
+   "op": 500,
+   "pris": 249,
+   "intro_pris": 99,
+   "intro_mdr": 6,
+   "oprettelse": 0,
+   "binding": 6,
+   "net": null,
+   "data": null,
+   "fordele": [],
+   "betingelse": "Fastspeed skriver »fra« om begge priser, og tilbuddet gælder nye kunder på udvalgte adresser med kabel-tv-net.",
+   "link": "https://fastspeed.dk/bredbaand/",
+   "provision": false,
+   "kilde": "fastspeed.dk",
+   "url": "https://fastspeed.dk/bredbaand/",
+   "robot_tekst": [
+    "2000/500",
+    "99 kr",
+    "249 kr"
+   ],
+   "aflaest": "2026-12-22",
+   "udloeber": "2027-01-05"
+  },
+  {
+   "id": "hiper-hybridfiber-1000",
+   "udbyder": "hiper",
+   "udbyder_navn": "Hiper",
+   "navn": "HybridFiber 1000/500",
+   "teknologi": "coax",
+   "ned": 1000,
+   "op": 500,
+   "pris": 319,
+   "intro_pris": 99,
+   "intro_mdr": 6,
+   "oprettelse": 0,
+   "binding": 6,
+   "net": "TDC NET",
+   "data": null,
+   "fordele": [],
+   "betingelse": "Hipers kampagneboks skriver »herefter fra 269 kr.«, men prislisten på samme side viser 319 kr. for 1000/500 Mbit/s. Jeg regner med prislisten.",
+   "link": "https://www.hiper.dk/bredbaand",
+   "provision": false,
+   "kilde": "hiper.dk",
+   "url": "https://www.hiper.dk/bredbaand",
+   "robot_tekst": [
+    "HybridFiber",
+    "1000/500",
+    "319"
+   ],
+   "aflaest": "2026-12-22",
+   "udloeber": "2027-01-05"
+  },
+  {
+   "id": "dansknet-dsl-100",
+   "udbyder": "dansknet",
+   "udbyder_navn": "DanskNet",
+   "navn": "Bredbånd via telefonstikket",
+   "teknologi": "dsl",
+   "ned": 100,
+   "op": 30,
+   "pris": 249,
+   "intro_pris": null,
+   "intro_mdr": 0,
+   "oprettelse": 398,
+   "binding": 6,
+   "net": null,
+   "data": null,
+   "fordele": [],
+   "betingelse": "Hastigheden er op til 100/30 Mbit/s og afhænger af telefonlinjen. TDC NET lukker kobbernettet område for område frem til 2029.",
+   "link": "https://dansknet.dk/bredband",
+   "provision": false,
+   "kilde": "dansknet.dk",
+   "url": "https://dansknet.dk/bredband",
+   "robot_tekst": [
+    "100/30",
+    "249",
+    "398"
+   ],
+   "aflaest": "2026-12-22",
+   "udloeber": "2027-01-05"
+  }
+ ],
+ "rettelser": [
+  {
+   "udbyder": "ewii",
+   "match": {
+    "teknologi": "fiber",
+    "ned": 100,
+    "op": 100
+   },
+   "saet": {
+    "pris": 349
+   },
+   "kilde": "ewii.dk",
+   "url": "https://www.ewii.dk/privat/internet/fibernet/fibernet-priser/",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "note": "Feedet siger 319 kr. EWII's egen prisside siger 349 kr./md. for Fiber 100.",
+   "robot_tekst": [
+    "Fiber 100",
+    "349 kr"
+   ]
+  },
+  {
+   "udbyder": "hiper",
+   "match": {
+    "teknologi": "fiber",
+    "ned": 1000,
+    "op": 1000
+   },
+   "saet": {
+    "pris": 329
+   },
+   "kilde": "hiper.dk",
+   "url": "https://www.hiper.dk/bredbaand",
+   "aflaest": "2026-12-22",
+   "udloeber": "2027-01-05",
+   "note": "Feedet siger 299 kr. Hipers egen prisliste starter ved 329 kr. for 1.000 Mbit/s på fiber, og det laveste tal i kampagneboksen hører til 100 Mbit/s.",
+   "robot_tekst": [
+    "GlobalConnect",
+    "1000/1000 Mbit",
+    "Fra 329"
+   ]
+  },
+  {
+   "udbyder": "oister",
+   "match": {
+    "id": "bb-125052"
+   },
+   "saet": {
+    "intro_mdr": 10
+   },
+   "note": "Feedet siger 9 mdr. til 179 kr. Siden siger 10 mdr. Tilbuddet gælder t.o.m. 4. januar 2027.",
+   "kilde": "oister.dk",
+   "url": "https://www.oister.dk/internet/5g/",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "robot_tekst": [
+    "Første 10 mdr",
+    "279"
+   ]
+  },
+  {
+   "udbyder": "eesy",
+   "match": {
+    "id": "bb-12546"
+   },
+   "saet": {
+    "pris": 319,
+    "intro_pris": 99,
+    "intro_mdr": 3,
+    "data": "fri"
+   },
+   "note": "Feedet siger 179 kr. i 6 mdr. og 299 kr. derefter. Siden siger 99 kr. i 3 mdr., derefter 319 kr., mindstepris 1.254 kr., ubegrænset data.",
+   "kilde": "eesy.dk",
+   "url": "https://eesy.dk/rabat/5g-internet",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "robot_tekst": [
+    "Første 3 mdr",
+    "Herefter 319"
+   ]
+  },
+  {
+   "udbyder": "norlys",
+   "match": {
+    "id": "bb-878086"
+   },
+   "saet": {
+    "intro_pris": 229,
+    "intro_mdr": 12,
+    "oprettelse": 0
+   },
+   "note": "Feedet siger 199 kr. i 6 mdr. og 99 kr. i oprettelse. Siden siger 229 kr. i 12 mdr., gratis oprettelse, mindstepris 1.374 kr. Gælder t.o.m. 31.1.2027.",
+   "kilde": "shop.norlys.dk",
+   "url": "https://shop.norlys.dk/internet/5g-internet/",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "robot_tekst": [
+    "229 kr./md. i 12 mdr",
+    "Min. pris i 6 mdr. 1.374"
+   ]
+  },
+  {
+   "udbyder": "hiper",
+   "match": {
+    "id": "bb-566679"
+   },
+   "saet": {
+    "intro_pris": 199,
+    "intro_mdr": 6,
+    "ned": 1000,
+    "op": 100,
+    "data": "fri"
+   },
+   "note": "Feedet siger 99 kr. i 3 mdr. og 200/100 Mbit/s. Siden siger 199 kr. i 6 mdr., op til 1000/100 Mbit/s, fri data, mindstepris 1.194 kr.",
+   "kilde": "hiper.dk",
+   "url": "https://www.hiper.dk/bredbaand",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "robot_tekst": [
+    "Min. pris 6 mdr. til 1.194",
+    "Op til 1000/100"
+   ]
+  },
+  {
+   "udbyder": "telmore",
+   "match": {
+    "id": "bb-657087"
+   },
+   "saet": {
+    "data": "fri"
+   },
+   "note": "Feedet nævner ikke datagrænsen. Siden siger fri data, 99 kr. i 4 mdr., derefter 319 kr., mindstepris 1.034 kr.",
+   "kilde": "telmore.dk",
+   "url": "https://www.telmore.dk/internet-5g-affiliate",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "robot_tekst": [
+    "Fri Data",
+    "319 kr./md"
+   ]
+  },
+  {
+   "udbyder": "ewii",
+   "match": {
+    "teknologi": "coax"
+   },
+   "saet": {
+    "intro_pris": 149,
+    "intro_mdr": 3,
+    "pris": 299,
+    "oprettelse": 0
+   },
+   "note": "Feedet har ingen kampagne på kabel. EWII skriver, at 1000 Mbit/s er 150 kr. billigere i 3 måneder, derefter 299 kr./md. for kabel-tv-internet. Gælder nye kunder til og med 28. februar 2027.",
+   "kilde": "ewii.dk",
+   "url": "https://www.ewii.dk/privat/internet/",
+   "robot_tekst": [
+    "Spar 150 kr",
+    "299 kr"
+   ],
+   "aflaest": "2026-12-22",
+   "udloeber": "2027-01-05"
+  },
+  {
+   "udbyder": "yousee",
+   "match": {
+    "teknologi": "coax"
+   },
+   "saet": {
+    "ned": 2000,
+    "op": 500,
+    "navn": "Antennestik 2000/500"
+   },
+   "note": "Feedet siger 1000/100 Mbit/s. YouSee skriver, at 99 kr./md. det første halve år gælder 2000/500 Mbit/s på udvalgte adresser med antennestik.",
+   "kilde": "yousee.dk",
+   "url": "https://yousee.dk/shop/internet",
+   "robot_tekst": [
+    "2000/500",
+    "299"
+   ],
+   "aflaest": "2026-12-22",
+   "udloeber": "2027-01-05"
+  }
+ ]
+}

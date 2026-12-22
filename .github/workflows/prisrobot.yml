@@ -1,0 +1,41 @@
+name: Prisrobot
+on:
+  schedule:
+    - cron: '11 3 * * *'
+  workflow_dispatch:
+concurrency:
+  group: prisrobot
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installér browser
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Kontrollér de håndaflæste priser
+        id: robot
+        continue-on-error: true
+        run: python3 _build/prisrobot.py
+      - name: Gem resultatet i repoet
+        run: |
+          git config user.name "bredbaandoverblik-bot"
+          git config user.email "bot@bredbaandoverblik.dk"
+          git add data/prisrobot_log.json data/manuelle_priser.json
+          git commit -m "Prisrobot: priser kontrolleret" || exit 0
+          for n in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true; sleep 5
+          done
+          exit 1
+      - name: Marker kørslen rød, hvis noget skal læses i hånden
+        if: steps.robot.outcome == 'failure'
+        run: exit 1
