@@ -224,11 +224,11 @@ def forside(c):
     ind = (c["tilbudstabel"](T, f"{len(T)} bredbåndstilbud på tværs af teknologier", "/", synlige=8,
                              undertekst=f"Priser i {c['maaned']()}. Vælg en teknologi, eller sæt kryds for at sammenligne op til tre.") +
            hvad + priser + guide + v1 + dk + v2 + uden_h + c["faqblok"](faq, "/"))
-    hero = c["adressetjek"]("Sammenlign <em>bredbånd</em> på din adresse", ks)
+    hero = c["adressetjek"]("Se, hvad din adresse kan få af <em>bredbånd</em>", ks)
     c["shell"](sti="/", titel=_titel(f"Bredbånd: sammenlign {len(T)} tilbud fra {kr(lav)} kr./md. på din adresse",
                                      f"Bredbånd: sammenlign {len(T)} tilbud fra {kr(lav)} kr. på adressen", f"Bredbånd: sammenlign {len(T)} tilbud på din adresse"),
                beskrivelse=f"Se fiber, kabel, 5G og DSL på din adresse med hastighed og pris. {len(T)} tilbud fra {n_s} udbydere, regnet ud over 6, 12 og 24 måneder.",
-               h1="Sammenlign bredbånd på din adresse", krumme="Forside", indhold=ind, faq=faq, js_adr=True, hero=hero, ekstra_ld=[dk_ld])
+               h1="Se, hvad din adresse kan få af bredbånd", krumme="Forside", indhold=ind, faq=faq, js_adr=True, hero=hero, ekstra_ld=[dk_ld])
 
 
 # ------------------------------------------------------------------ billigt bredbånd

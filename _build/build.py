@@ -885,16 +885,6 @@ def kort_png(km):
 def kort_html(km):
     if not KORT:
         return "", None
-    data = {r[0]: r for r in km}
-    stier = []
-    for n, path in KORT["kommuner"].items():
-        r = data.get(n)
-        if r:
-            at = "".join(f' data-{k}="{r[i - 1]}"' for k, _, i, _ in KORT_TEK)
-            stier.append(f'<path d="{path}" fill="{kort_farve(r[3] / r[1])}" data-kom="{e(n)}" data-n="{r[1]}"{at}>'
-                         f'<title>{e(n)}: {pct(r[3], r[1])} % kan få kabel</title></path>')
-        else:
-            stier.append(f'<path d="{path}" fill="#dde3e8"><title>{e(n)}: ingen data</title></path>')
     png = kort_png(km)
     kb = sorted(km, key=lambda r: r[3] / r[1])
     ingen = [r for r in kb if r[3] / r[1] < .05]
@@ -908,7 +898,7 @@ def kort_html(km):
  <figure class="dkort-fig">
   <svg viewBox="15 20 900 675" role="img" aria-labelledby="dkort-tt"><title id="dkort-tt">Kort over bredbåndsteknologier pr. kommune i Danmark</title>
    <rect x="800" y="40" width="105" height="135" rx="10" fill="none" stroke="#d5e1ea" stroke-width="1.5"/><text x="810" y="58" class="dkort-bh">Bornholm</text>
-   <g class="dkort-g">{"".join(stier)}</g></svg>
+   <g class="dkort-g"></g></svg>{f'<noscript><img src="{png}" width="1600" height="900" alt="Kort over fiber og kabel pr. kommune i Danmark"></noscript>' if png else ""}
   <div class="dkort-tip" hidden></div>
   <div class="dkort-leg" aria-hidden="true"><i></i><span class="dkort-sk"><b>0 %</b><b>50 %</b><b>100 %</b></span></div>
   <figcaption class="lille">Tal: {e(SITE['bbk']['kilde'])}. Kommunegrænser: DAGI, Klimadatastyrelsen.</figcaption>
@@ -961,6 +951,9 @@ def daekning_afsnit():
  <h2 id="dk-h">Bredbåndsdækning i Danmark pr. teknologi</h2>
  <p class="tab-under">Optalt adresse for adresse i Bredbåndskortlægningen: {kr(A)} adresser i {kr(len(pn))} postnumre.</p>
  <div class="dk-kpi"><div><b class="tal">{pct(t['to_faste'], A)} %</b>har mindst to faste teknologier at vælge imellem</div><div><b class="tal">{kr(t['kabel_uden_fiber'])}</b>adresser har kabel, men ikke fiber</div><div><b class="tal">{kr(t['ingen_fast'])}</b>adresser har hverken fiber, kabel eller DSL</div></div>
+ <h3>Så mange kan få hver teknologi</h3>
+ <p class="tab-under">Søjlen er andelen af alle adresser. Til højre står det billigste tilbud lige nu.</p>
+ <ul class="tk-l">{tek_start()}</ul>
  <div class="dk-g">
   <div>
    <div class="dk-felt"><label for="dk-s" class="sr">Postnummer</label><input id="dk-s" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Postnummer, fx 5000"><button type="button" class="adr-knap">Vis</button></div>
@@ -1031,7 +1024,7 @@ def tabel_adr(fid, tekst="Vis kun det, min adresse kan få", knap="Tjek"):
 
 
 def tek_start():
-    """Resultatkortet før opslag: hele landet i stedet for én adresse."""
+    """Hele landet: andel af adresser og billigste tilbud pr. teknologi."""
     t = DAEKNING["tot"]; A = t["adresser"]
     rk = ""
     for navn, felt, teks in (("Fiber", "fiber", ("fiber",)), ("Kabel", "kabel", ("coax",)), ("Mobilt bredbånd", "mobil", ("5g", "4g")),
@@ -1048,23 +1041,50 @@ def adressetjek(h1, kort_svar_tekst):
     eks = json.dumps(["Vindegade 57, 5000 Odense", "Julsøvej 64B, 8600 Silkeborg"], ensure_ascii=False)
     api = "1" if SITE.get("tjekditnet_api") else "0"
     uden = json.dumps([{"n": x["navn"], "u": x["url"]} for x in UDEN_PRIS], ensure_ascii=False)
+    t = DAEKNING["tot"]; A = t["adresser"]
     return f"""<section class="adr hero" aria-label="Adressetjek" data-api="{api}" data-uden='{e(uden)}'>
  <div class="hero-v">
   <h1 class="serif">{h1}</h1>
   {kort_svar(kort_svar_tekst)}
- </div>
- <div class="hero-s">
   {adr_felt("adr-felt", eks)}
   <p class="lille">Opslaget sker i din browser. Adressen bliver ikke sendt til mig.</p>
   <!--byline-->
+  <div class="hero-n"><p><b>{pct(t["fiber"], A)} %</b>kan få fiber</p><p><b>{pct(t["kabel"], A)} %</b>kan få kabel</p><p><b>{pct(t["to_faste"], A)} %</b>kan vælge mellem flere faste</p></div>
  </div>
- <div class="adr-resultat" aria-live="polite">
-  <div class="tk-h"><div><p class="svar-a">Hele Danmark, før du skriver din adresse</p><p class="svar-t serif">Så mange kan få hver teknologi</p></div>
-  <p class="svar-r">Søjlen er andelen af {kr(DAEKNING["tot"]["adresser"])} adresser. Til højre står det billigste tilbud lige nu. Skriv din adresse, og kortet viser hastighederne hos dig.</p></div>
-  <ul class="tk-l">{tek_start()}</ul>
-  <p class="svar-k">Dækning: {e(SITE['bbk']['kilde'])}.</p>
- </div>
+ <div class="adr-resultat" aria-live="polite" hidden></div>
+ {hero_kort()}
 </section>"""
+
+
+def hero_kort(start="Odense"):
+    """Kommunekortet i heroen. Kortet i dækningsafsnittet kopierer fladerne herfra i browseren, så de kun ligger i siden én gang."""
+    if not KORT:
+        return ""
+    km = kommuner(); data = {r[0]: r for r in km}
+    T_ = sum(r[1] for r in km)
+    stier = []
+    for n, path in KORT["kommuner"].items():
+        r = data.get(n)
+        if r:
+            at = "".join(f' data-{k}="{r[i - 1]}"' for k, _, i, _ in KORT_TEK)
+            stier.append(f'<path d="{path}" fill="{kort_farve(r[3] / r[1])}" data-kom="{e(n)}" data-n="{r[1]}"{at}{" class=\"akt\"" if n == start else ""}/>')
+        else:
+            stier.append(f'<path d="{path}" fill="#dde3e8"/>')
+    # Midten af startkommunen i procent af kortet, så skiltet står rigtigt før scriptet er hentet
+    pkt = [(float(x), float(y)) for x, y in re.findall(r"(-?\d+) (-?\d+)", KORT["kommuner"][start])]
+    x = (min(p[0] for p in pkt) + max(p[0] for p in pkt)) / 2
+    y = (min(p[1] for p in pkt) + max(p[1] for p in pkt)) / 2
+    r = data[start]
+    knapper = "".join(f'<button type="button" data-m="{k}" data-tekst="{tx}" data-sum="{pct(sum(q[i - 1] for q in km), T_)}" aria-pressed="{"true" if k == "k" else "false"}">{n}</button>'
+                      for k, n, i, tx in (("f", "Fiber", 3, "fiber"), ("k", "Kabel", 4, "kabel"), ("x", "DSL", 5, "DSL"), ("m", "Mobilt", 7, "1.000 Mbit/s mobilt")))
+    return f"""<div class="hero-m">
+  <svg viewBox="15 20 900 675" role="img" aria-label="Danmarkskort med andelen af adresser, der kan få hver teknologi, pr. kommune">
+   <rect x="800" y="40" width="105" height="135" rx="10" fill="none" stroke="#d5e1ea" stroke-width="1.5"/><text x="810" y="60" class="dkort-bh">Bornholm</text>
+   <g class="hero-g">{"".join(stier)}</g></svg>
+  <div class="hero-f"><p><b class="hero-sum">{pct(sum(q[3] for q in km), T_)} %</b> kan få <span class="hero-tx">kabel</span></p><div class="hero-fk" role="group" aria-label="Teknologi på kortet">{knapper}</div><div class="hero-sk" aria-hidden="true"><span>0 %</span><i></i><span>100 %</span></div></div>
+  <div class="hero-tip" style="left:{(x - 15) / 9:.1f}%;top:{(y - 20) / 6.75:.1f}%"><b>{start}</b><span>Fiber {pct(r[2], r[1])} %</span><span>Kabel {pct(r[3], r[1])} %</span></div>
+ </div>"""
+
 
 
 # ---------------------------------------------------------------- hjælpere til tal i tekst

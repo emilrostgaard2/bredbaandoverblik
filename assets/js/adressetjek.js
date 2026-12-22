@@ -154,7 +154,13 @@ function init(rod) {
     forslagId++; vis([]);
     rod.querySelector(".adr-felt").classList.add("valgt");
     felt.blur();
-    if (!tabel && window.innerWidth < 980) setTimeout(function () { res.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    
+  }
+  /* Mobil: resultatet øverst. Computer: rul kun så langt, at resultatet ses under kortet. */
+  function tilResultat() {
+    var top = res.getBoundingClientRect().top, h = window.innerHeight, smal = window.innerWidth < 981;
+    var maal = smal ? 82 : h * 0.42;
+    if (top > maal) window.scrollBy({ top: top - maal, behavior: reduceretBev ? "auto" : "smooth" });
   }
   function vaelg(x) {
     if (!x) return;
@@ -279,6 +285,8 @@ function init(rod) {
       '<details class="ud-d"' + (window.innerWidth > 980 ? " open" : "") + '><summary class="ud-s">Udbyder for udbyder</summary><div class="ud"><p class="ud-h"><span class="ud-status">Gennemgår ' + us + ' udbydere …</span></p><ol class="ud-liste">' + (r ? udbydere(r) : "") + "</ol></div></details>" +
       '<div class="adr-selsk"></div>';
     res.hidden = false;
+    if (!stille) tilResultat();
+    if (window.bboVisKommune) window.bboVisKommune(valgt.p);
     res.classList.remove("ny"); void res.offsetWidth; res.classList.add("ny");
     var ub = res.querySelector(".ud"); if (ub) gennemgaa(ub, us);
     try { history.replaceState(null, "", "#adr=" + encodeURIComponent(felt.value)); } catch (e) {}

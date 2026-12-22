@@ -293,6 +293,8 @@
       if (y + tip.offsetHeight > r.height) y = ev.clientY - r.top - tip.offsetHeight - 14;
       tip.style.left = Math.max(4, Math.min(x, r.width - tip.offsetWidth - 4)) + "px"; tip.style.top = Math.max(4, y) + "px";
     };
+    var hm = document.querySelector(".hero-m"), hg = hm && hm.querySelector(".hero-g");
+    if (hg) dkort.querySelector(".dkort-g").innerHTML = hg.innerHTML.replace(/ class="akt"/, "");
     var g = dkort.querySelector(".dkort-g"), pnBoks = dkort.querySelector(".dkort-pn");
     var visPn = function () {
       if (!akt) return;
@@ -319,6 +321,38 @@
         dkort.querySelector(".dkort-tx").textContent = b.getAttribute("data-tekst"); visPn();
       });
     });
+    /* Heroens kort: skift teknologi, peg på en kommune, og følg den adresse, der slås op. */
+    if (hg) {
+      var hTip = hm.querySelector(".hero-tip"), hMode = "k", valgtK = hg.querySelector(".akt"), hSti = Array.prototype.slice.call(hg.querySelectorAll("path[data-kom]"));
+      var skilt = function (p) {
+        if (!p) return;
+        var n = +p.getAttribute("data-n"), l = hMode === "f" || hMode === "k" ? ["f", "k"] : ["f", "k", hMode], bb = p.getBBox();
+        hTip.innerHTML = "<b>" + p.getAttribute("data-kom") + "</b>" + l.map(function (k) { return "<span>" + NAVN[k].replace(" Mbit/s", "") + " " + pctK(+p.getAttribute("data-" + k), n) + " %</span>"; }).join("");
+        var sv = hm.querySelector("svg"), w = sv.clientWidth, h = sv.clientHeight, x = (bb.x + bb.width / 2 - 15) / 900 * w, y = (bb.y + bb.height / 2 - 20) / 675 * h;
+        hTip.classList.toggle("venstre", x + 14 + hTip.offsetWidth > w); hTip.classList.toggle("op", y + 14 + hTip.offsetHeight > h + 20);
+        hTip.style.left = x + "px"; hTip.style.top = y + "px";
+        hSti.forEach(function (q) { q.classList.toggle("akt", q === p); });
+        hg.appendChild(p);
+      };
+      hg.addEventListener("pointerover", function (ev) { var p = ev.target.closest("path[data-kom]"); if (p && !p.classList.contains("akt")) skilt(p); });
+      hg.addEventListener("pointerleave", function () { skilt(valgtK); });
+      hg.addEventListener("click", function (ev) { var p = ev.target.closest("path[data-kom]"); if (p) { valgtK = p; skilt(p); } });
+      hm.querySelectorAll(".hero-fk button").forEach(function (b, _, alle) {
+        b.addEventListener("click", function () {
+          hMode = b.getAttribute("data-m");
+          alle.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          hSti.forEach(function (p) { p.setAttribute("fill", farve(+p.getAttribute("data-" + hMode) / +p.getAttribute("data-n"))); });
+          hm.querySelector(".hero-sum").textContent = b.getAttribute("data-sum") + " %"; hm.querySelector(".hero-tx").textContent = b.getAttribute("data-tekst"); skilt(valgtK);
+        });
+      });
+      window.addEventListener("resize", function () { skilt(valgtK); });
+      window.bboVisKommune = function (p) {
+        (pnData ? Promise.resolve(pnData) : fetch("/assets/daekning.json").then(function (r) { return r.json(); })).then(function (d) {
+          pnData = d; var k = d[p] && d[p][0], q = hSti.filter(function (x) { return x.getAttribute("data-kom") === k; })[0];
+          if (q) { valgtK = q; skilt(q); }
+        }).catch(function () {});
+      };
+    }
     var del = dkort.querySelector(".dkort-del");
     del.addEventListener("click", function () {
       var url = location.origin + "/#daekning-kort";
