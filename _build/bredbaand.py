@@ -18,7 +18,7 @@ Feedet har intet felt for datagrænsen; den læses fra usp1-usp3 og campaign.
     python3 _build/bredbaand.py            # henter og skriver
     python3 _build/bredbaand.py --inspect  # viser felter og værdier uden at skrive
 
-Kræver sidens egen ADTRACTION_CHANNEL_ID. Uden den bruges den sidst gemte fil, og
+Kræver ADTRACTION_CHANNEL_ID. Uden den bruges den sidst gemte fil, og
 knapperne er almindelige links uden provision.
 """
 

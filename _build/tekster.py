@@ -7,6 +7,7 @@ tankestreger, og ingen af ordene på listen i validate.py.
 Rollefordeling: fiber-søgeord ejes af fibernetoverblik.dk og 5G-søgeord af 5goverblik.dk.
 Denne side går efter »bredbånd« på tværs af teknologier og efter kabel.
 """
+import os
 import datetime as dt
 import re
 import statistics
@@ -740,7 +741,7 @@ def om_siden(c):
 
 def privatliv(c):
     S, e = c["SITE"], c["e"]
-    api = ("Når du vælger en adresse, sender din browser adressens id til vores server. Den spørger Digitaliseringsstyrelsen, hvem der leverer dér, og bruger vores egen side internetudbydere.nu som mellemled. Svaret gemmes i syv dage uden din IP-adresse. For at bremse misbrug tæller vi opslag pr. IP-adresse i et par minutter, og dér står adressen ikke." if S.get("tjekditnet_api") else
+    api = ("Når du vælger en adresse, sender din browser adressens id til vores server. Den spørger Digitaliseringsstyrelsen, hvem der leverer dér" + ("" if os.environ.get("HAR_UID") == "true" else ", og bruger vores egen side internetudbydere.nu som mellemled") + ". Svaret gemmes i syv dage uden din IP-adresse. For at bremse misbrug tæller vi opslag pr. IP-adresse i et par minutter, og dér står adressen ikke." if S.get("tjekditnet_api") else
            "Adresseopslaget foregår i din browser. Den henter en fil for dit postnummer, og vi får ikke at vide, hvilken adresse du vælger. Deler du et resultat, ligger adressen efter # i linket og bliver ikke sendt til serveren.")
     ind = (c["kort_svar"]("Vi sætter ingen cookies og bruger hverken statistik eller sporing på siden. Klikker du videre til en udbyder, gælder udbyderens egne regler.") +
            '<section class="boks-hvid"><h2>Dataansvarlig</h2>' + _p(f"{e(S['firma'])} ved {e(S['ejer'])}, CVR {S['cvr']}. Skriv til {e(S['kontakt'])}, hvis du har spørgsmål om privatliv.") + "</section>"

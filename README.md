@@ -22,9 +22,9 @@ Feltet er `connection`: `Fiber` → fiber, `Coax` og `Kabel (COAX)` → coax, `5
 `4G internet` → 4g, `DSL/ADSL/VDSL` → dsl. Datagrænsen har intet felt og læses fra fritekst.
 
 ## Annoncelinks
-Et link tæller kun som annoncelink, når det er et sporingslink fra feedet, hentet med sidens **egen**
-kanal. Indtil `ADTRACTION_CHANNEL_ID` er sat, er alle knapper almindelige links, og annonceoplysningen
-siger det. Brug aldrig sporingslinks fra søstersidernes kanal.
+Et link tæller kun som annoncelink, når det er et sporingslink fra feedet. Midlertidigt hentes feedet med
+telemobil.dk's kanal (2102885611, Emils valg 22. december 2026). Når siden får sin egen kanal, lægges den som
+secret `ADTRACTION_CHANNEL_ID`, og så bruges den i stedet uden andre ændringer.
 
 ## Data
 | Fil | Indhold |
