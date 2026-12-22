@@ -1019,7 +1019,7 @@ def adr_felt(fid, eks=None, knap="Tjek adressen"):
 
 def tabel_adr(fid, tekst="Vis kun det, min adresse kan få", knap="Tjek"):
     lbl = f'<span class="tab-adr-l">{tekst}</span>' if tekst else ""
-    return (f'<div class="adr tab-adr" data-mode="tabel">{lbl}{adr_felt(fid, knap=knap)}'
+    return (f'<div class="adr tab-adr" data-mode="tabel" data-api="{1 if SITE.get("tjekditnet_api") else 0}">{lbl}{adr_felt(fid, knap=knap)}'
             f'<div class="tab-adr-res" aria-live="polite" hidden></div></div>')
 
 
@@ -1047,7 +1047,7 @@ def adressetjek(h1, kort_svar_tekst):
   <h1 class="serif">{h1}</h1>
   {kort_svar(kort_svar_tekst)}
   {adr_felt("adr-felt", eks)}
-  <p class="lille">Opslaget sker i din browser. Adressen bliver ikke sendt til mig.</p>
+  <p class="lille">{"Adressen bruges kun til opslaget og bliver ikke gemt sammen med din IP-adresse." if api == "1" else "Opslaget sker i din browser. Adressen bliver ikke sendt til mig."}</p>
   <!--byline-->
   <div class="hero-n"><p><b>{pct(t["fiber"], A)} %</b>kan få fiber</p><p><b>{pct(t["kabel"], A)} %</b>kan få kabel</p><p><b>{pct(t["to_faste"], A)} %</b>kan vælge mellem flere faste</p></div>
  </div>

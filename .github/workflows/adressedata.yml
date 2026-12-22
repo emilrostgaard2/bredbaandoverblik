@@ -24,8 +24,8 @@ jobs:
         with:
           python-version: "3.12"
       # tjekditnet.dk svarer 401 til GitHubs servere. Så bruges telemobil.dk's
-      # adressedata (Bredbåndskortlægningen 2026, samme kilde) uden adresse-id.
-      # Vil du have adresse-id med: hent CSV'en i din browser, læg den som
+      # adressedata (Bredbåndskortlægningen 2026, samme kilde), og adresse-id hentes fra internetudbydere.nu.
+      # Vil du bruge en nyere kortlægning: hent CSV'en i din browser, læg den som
       # release-fil i dette lager, og kør workflowet med dens URL.
       - name: Hent dataudtrækket
         id: csv
@@ -42,6 +42,9 @@ jobs:
           git clone --depth 1 --filter=blob:none --sparse https://github.com/emilrostgaard2/mobilabonnement /tmp/tm
           git -C /tmp/tm sparse-checkout set assets/adr
           mkdir -p assets && rm -rf assets/adr && cp -r /tmp/tm/assets/adr assets/adr
+      - name: Adresse-id fra internetudbydere.nu
+        if: steps.csv.outcome != 'success'
+        run: python3 _build/adressedata/5_adresseid.py assets/adr https://internetudbydere.nu/data/adr
       - name: Tjek at data er komplet
         run: test $(ls assets/adr/p | wc -l) -gt 1000 && du -sh assets/adr
       - name: Dækning pr. teknologi og postnummer

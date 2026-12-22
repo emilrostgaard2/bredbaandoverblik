@@ -42,8 +42,16 @@ if (is_file($cf) && filemtime($cf) > time() - 7 * 86400) { echo file_get_content
 
 $url = 'https://tjekditnet.dk/pls/wopdprod/tdn_feed_provider?uid=' . rawurlencode($TJEKDITNET_UID)
      . '&adgadrid=' . rawurlencode($id) . '&format=xml';
-$ctx = stream_context_create(['http' => ['timeout' => 8, 'header' => "User-Agent: bredbaandoverblik.dk adressetjek\r\n"]]);
-$xml = @file_get_contents($url, false, $ctx);
+$xml = false;
+if (function_exists('curl_init')) {
+    $c = curl_init($url);
+    curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5, CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_USERAGENT => 'bredbaandoverblik.dk adressetjek']);
+    $xml = curl_exec($c);
+    if (curl_getinfo($c, CURLINFO_HTTP_CODE) !== 200) $xml = false;
+    curl_close($c);
+} else {
+    $xml = @file_get_contents($url, false, stream_context_create(['http' => ['timeout' => 5, 'header' => "User-Agent: bredbaandoverblik.dk adressetjek\r\n"]]));
+}
 if ($xml === false || trim($xml) === '') svar(502, ['fejl' => 'ingen svar fra tjekditnet']);
 
 libxml_use_internal_errors(true);
@@ -52,13 +60,18 @@ if ($doc === false) svar(502, ['fejl' => 'uforståeligt svar']);
 
 $alle = [];
 $pr = [];
-foreach ($doc->xpath('//daekning') ?: [] as $d) {
-    $tek = trim((string)$d->teknologi);
-    foreach ($d->xpath('udbydere/udbyder') ?: [] as $u) {   // kun udbydere til private
-        $navn = trim((string)$u->navn);
+// Ethvert element med download_udt_privat_mbits er én teknologi. Samme læsning som på internetudbydere.nu.
+foreach ($doc->xpath('//*[download_udt_privat_mbits]') ?: [] as $d) {
+    $tek = '';
+    foreach (['teknologi', 'teknologi_navn', 'tekn', 'type', 'navn'] as $f) {
+        if (isset($d->$f) && trim((string)$d->$f) !== '') { $tek = trim((string)$d->$f); break; }
+    }
+    if ($tek === '') $tek = $d->getName();
+    foreach ($d->xpath('.//udbyder/navn') ?: [] as $u) {
+        $navn = trim((string)$u);
         if ($navn !== '') { $alle[$navn] = true; $pr[$tek][$navn] = true; }
     }
 }
-$ud = json_encode(['udbydere' => array_keys($alle), 'pr_teknologi' => array_map('array_keys', $pr), 'dato' => date('j.n.Y')], JSON_UNESCAPED_UNICODE);
-file_put_contents($cf, $ud);
+$ud = json_encode(['udbydere' => array_keys($alle), 'pr_teknologi' => (object)array_map('array_keys', $pr), 'dato' => date('j.n.Y')], JSON_UNESCAPED_UNICODE);
+if ($alle) file_put_contents($cf, $ud);   // et tomt svar gemmes ikke, det kan være en fejl hos kilden
 echo $ud;

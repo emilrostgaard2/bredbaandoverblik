@@ -24,9 +24,13 @@
   }
   /* Fiber sælges med en fast hastighed, så den må ikke være højere end adressens. Kabel, DSL og 5G sælges
      som »op til«, så dér er det nok, at teknologien findes på adressen. */
+  function navnKey(s) { return String(s).toLowerCase().replace(/[^a-z0-9æøå]/g, ""); }
   function paaAdressen(r) {
     if (!tilstand.f) return true;
-    var t = r.getAttribute("data-t"), maks = tilstand.f[FELT[t]] || 0;
+    var t = r.getAttribute("data-t"), lev = tilstand.lev && tilstand.lev[t];
+    /* Udbydere på adressen fra Digitaliseringsstyrelsen. Gælder kun fiber, kabel og DSL; mobilnet står ikke på listen. */
+    if (lev) { var u = navnKey(r.getAttribute("data-udbyder")); if (!lev.some(function (n) { n = navnKey(n); return n.indexOf(u) === 0 || u.indexOf(n) === 0; })) return false; }
+    var maks = tilstand.f[FELT[t]] || 0;
     return maks > 0 && (t !== "fiber" || +r.getAttribute("data-ned") <= maks);
   }
   function passer(r, f) {
@@ -136,18 +140,18 @@
   });
 
   /* Tæl, hvad der passer, uden at ændre tabellen endnu. Bruges, mens scanningen kører. */
-  window.bboTaelAdr = function (f, sek) {
-    var gl = tilstand.f, res = { rader: [], alleRader: [] };
+  window.bboTaelAdr = function (f, sek, lev) {
+    var gl = tilstand.f, glLev = tilstand.lev, res = { rader: [], alleRader: [] };
     sek = sek || document.querySelector(".sammenligning"); if (!sek) return res;
-    tilstand.f = f;
+    tilstand.f = f; tilstand.lev = lev;
     sek.querySelectorAll("tr[data-tilbud]").forEach(function (r) { res.alleRader.push(r); if (paaAdressen(r)) res.rader.push(r); });
-    tilstand.f = gl;
+    tilstand.f = gl; tilstand.lev = glLev;
     res.rader.sort(function (a, b) { return +a.getAttribute("data-aar") - +b.getAttribute("data-aar") || (+b.getAttribute("data-prov")) - (+a.getAttribute("data-prov")); });
     return res;
   };
   /* Kaldes af adressetjekket med adressens profil. Returnerer tilbuddene, der passer, billigste først. */
-  window.bboSaetAdr = function (f, navn) {
-    tilstand.f = f; tilstand.navn = f ? navn || "" : "";
+  window.bboSaetAdr = function (f, navn, lev) {
+    tilstand.f = f; tilstand.lev = f ? lev : null; tilstand.navn = f ? navn || "" : "";
     var res = { rader: [], alleRader: [] };
     document.querySelectorAll(".sammenligning").forEach(function (sek, i) {
       var n = anvend(sek), rk = sek.querySelectorAll("tr[data-tilbud]"), tot = rk.length;
@@ -160,7 +164,7 @@
       var bj = sek.querySelector(".adr-bjaelke");
       if (!bj) return;
       if (!f || n === tot) { bj.hidden = true; return; }
-      bj.innerHTML = "<span>Viser <b>" + n + " af " + tot + "</b> tilbud, der passer til teknologierne på adressen</span>" +
+      bj.innerHTML = "<span>Viser <b>" + n + " af " + tot + "</b> tilbud, der passer til " + (lev ? "adressen og dens udbydere" : "teknologierne på adressen") + "</span>" +
         '<button type="button">Vis alle ' + tot + "</button>";
       bj.hidden = false;
       bj.querySelector("button").onclick = function () { sek.setAttribute("data-alle", ""); window.bboSaetAdr(null); };

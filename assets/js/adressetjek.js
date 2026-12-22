@@ -172,14 +172,14 @@ function init(rod) {
       if (!hus) return husForslag(felt.value);
       hent("/assets/adr/p/" + valgt.p + ".json").then(function (d) {
         var h = husListe(d).filter(function (y) { return y.hus.toUpperCase() === hus; })[0];
-        if (h) { felt.value = adrTekst(valgt.vej, h.hus, valgt.p, valgt.k); faerdig(); resultat(d.f[h.prof], h, d); }
+        if (h) { felt.value = adrTekst(valgt.vej, h.hus, valgt.p, valgt.k); faerdig(); slaaOp(d.f[h.prof], h, d); }
         else husForslag(felt.value);
       }).catch(fejl);
     } else {
       if (x.vej) valgt = { vej: x.vej, p: x.p, k: x.k };
       felt.value = adrTekst(valgt.vej, x.h.hus, valgt.p, valgt.k);
       faerdig();
-      hent("/assets/adr/p/" + valgt.p + ".json").then(function (d) { resultat(d.f[x.h.prof], x.h, d); }).catch(fejl);
+      hent("/assets/adr/p/" + valgt.p + ".json").then(function (d) { slaaOp(d.f[x.h.prof], x.h, d); }).catch(fejl);
     }
   }
 
@@ -210,7 +210,7 @@ function init(rod) {
   function tkNavn(r) { return r.querySelector(".tek").textContent; }
 
   /* Resultatkortets linjer: højeste hastighed og billigste tilbud pr. teknologi. */
-  function tekLinjer(f, r) {
+  function tekLinjer(f, r, lev) {
     var maks = 1; TEKNO.forEach(function (k) { maks = Math.max(maks, f[k.ned] || 0, k.op < 0 ? 0 : f[k.op] || 0); });
     var b = function (v) { return Math.max(1, 100 * v / maks).toFixed(1); };
     return TEKNO.map(function (k) {
@@ -220,7 +220,7 @@ function init(rod) {
       return '<li class="tk-r"><span class="tk-n"><b>' + k.n + "</b><span>" + (k.n === "Mobilt bredbånd" ? "4G eller 5G, målt udendørs" : k.n === "DSL" ? "Lukkes frem til 2029" : k.n === "Kabel" ? "Via antennestikket" : k.n === "Fiber" ? "Via fiberboks" : "Via antenne på huset") + '</span></span><span class="tk-b">' +
         '<span class="tk-s"><i style="width:' + b(ned) + '%"></i><em class="tal">' + kr(ned) + " ned</em></span>" +
         (op ? '<span class="tk-s op"><i style="width:' + b(op) + '%"></i><em class="tal">' + kr(op) + " op</em></span>" : "") + '</span><span class="tk-p">' +
-        (o.length ? "<b>" + kr(+o[0].getAttribute("data-aar")) + " kr.</b><span>første år hos " + esc(o[0].getAttribute("data-udbyder")) + "</span>" : "<b>Ingen tilbud</b><span>i sammenligningen</span>") + "</span></li>";
+        (o.length ? "<b>" + kr(+o[0].getAttribute("data-aar")) + " kr.</b><span>første år hos " + esc(o[0].getAttribute("data-udbyder")) + "</span>" : lev && lev[k.t[0]] ? "<b>Ingen pris</b><span>leveres af " + esc(lev[k.t[0]].slice(0, 2).join(" og ")) + (lev[k.t[0]].length > 2 ? " m.fl." : "") + "</span>" : "<b>Ingen tilbud</b><span>i sammenligningen</span>") + "</span></li>";
     }).join("");
   }
   function gange(a, b) { var x = a / b; return x >= 10 ? kr(x) : String(Math.round(x * 10) / 10).replace(".", ","); }
@@ -242,7 +242,13 @@ function init(rod) {
   }
 
   /* Gennemgang af udbydere: billigste tilbud hos hver, der passer til en teknologi på adressen. */
-  function udbydere(r) {
+  /* Udbydere uden priser i tabellen. Kendes listen for adressen, vises kun dem, der står på den. */
+  function udenHer(lev) {
+    if (!lev) return uden;
+    var n = []; Object.keys(lev).forEach(function (k) { n = n.concat(lev[k].map(navnNoegle)); });
+    return uden.filter(function (x) { return n.some(function (y) { return y.indexOf(navnNoegle(x.n)) === 0; }); });
+  }
+  function udbydere(r, lev) {
     var m = {}, orden = [];
     r.alleRader.forEach(function (x) { var u = x.getAttribute("data-udbyder"); if (!m[u]) { m[u] = { rk: x, n: 0, bedst: null, tek: {} }; orden.push(u); } });
     r.rader.forEach(function (x) { var o = m[x.getAttribute("data-udbyder")]; o.n++; o.tek[tkNavn(x)] = 1; if (!o.bedst) o.bedst = x; });
@@ -253,12 +259,12 @@ function init(rod) {
     return orden.map(function (u) {
       var o = m[u], lg = o.rk.querySelector(".r-logo img");
       var logo = lg ? '<img src="' + lg.getAttribute("src") + '" alt="' + esc(u) + '" style="height:' + Math.round((+lg.getAttribute("height") || 22) * 0.86) + 'px;width:auto">' : "<b>" + esc(u) + "</b>";
-      if (!o.bedst) return '<li class="ud-nej"><span class="ud-ik" aria-hidden="true"></span><span class="ud-l">' + logo + '</span><span class="ud-t">Sælger ikke noget, jeg kender til, der passer her</span></li>';
+      if (!o.bedst) return '<li class="ud-nej"><span class="ud-ik" aria-hidden="true"></span><span class="ud-l">' + logo + '</span><span class="ud-t">' + (lev ? "Leverer ikke på adressen" : "Sælger ikke noget, jeg kender til, der passer her") + '</span></li>';
       var a = o.bedst.querySelector(".r-knap a"), lnk = a ? a.cloneNode(true) : null;
       if (lnk) lnk.textContent = lnk.classList.contains("knap-alm") ? "Gå til" : "Se tilbud";
       return '<li><span class="ud-ik" aria-hidden="true"></span><span class="ud-l">' + logo + '</span><span class="ud-t"><b>' + kr(+o.bedst.getAttribute("data-aar")) +
         " kr.</b> første år<small>" + Object.keys(o.tek).join(", ") + " · " + o.n + " tilbud</small></span>" + (lnk ? '<span class="ud-k">' + lnk.outerHTML + "</span>" : "") + "</li>";
-    }).join("") + uden.map(function (x) {
+    }).join("") + udenHer(lev).map(function (x) {
       return '<li class="ud-nej"><span class="ud-ik" aria-hidden="true"></span><span class="ud-l"><b>' + esc(x.n) + '</b></span><span class="ud-t">Viser kun pris efter adresse. <a href="' + esc(x.u) + '" target="_blank" rel="noopener">Slå op hos ' + esc(x.n) + "</a></span></li>";
     }).join("");
   }
@@ -270,20 +276,20 @@ function init(rod) {
     setTimeout(function () { st.textContent = tekst; boks.classList.add("faerdig"); }, 260 + li.length * 170);
   }
 
-  function resultat(f, h, d, stille) {
-    if (!stille) instanser.forEach(function (x) { if (x.felt !== felt) x.modtag(felt.value, valgt, f, h, d); });
-    if (tabel) return tabelResultat(f, false);
-    var r = window.bboSaetAdr ? window.bboSaetAdr(f, gade()) : null;
-    var id = ++opslagId, st = statistik(d);
+  function resultat(f, h, d, stille, lev) {
+    if (!stille) instanser.forEach(function (x) { if (x.felt !== felt) x.modtag(felt.value, valgt, f, h, d, lev); });
+    if (tabel) return tabelResultat(f, false, lev);
+    var r = window.bboSaetAdr ? window.bboSaetAdr(f, gade(), lev) : null;
+    var st = statistik(d);
     var antal = TEKNO.filter(function (k) { return f[k.ned] > 0; }).length;
-    var nu = r ? r.rader.length : 0, us = r ? new Set(r.alleRader.map(function (x) { return x.getAttribute("data-udbyder"); })).size + uden.length : 0;
+    var nu = r ? r.rader.length : 0, us = r ? new Set(r.alleRader.map(function (x) { return x.getAttribute("data-udbyder"); })).size + udenHer(lev).length : 0;
     res.innerHTML = '<div class="tk-h"><div><p class="svar-a">' + esc(felt.value) + '</p><p class="svar-t serif">' + antal + " af 5 teknologier kan leveres her</p></div>" +
-      '<p class="svar-r">' + raad(f, r) + '</p></div><ul class="tk-l">' + tekLinjer(f, r) + "</ul>" +
+      '<p class="svar-r">' + raad(f, r) + '</p></div><ul class="tk-l">' + tekLinjer(f, r, lev) + "</ul>" +
       '<p class="nabo">I ' + valgt.p + " " + esc(valgt.k) + " kan " + pct(st.fi, st.n) + " % af " + kr(st.n) + " adresser få fiber, " + pct(st.ka, st.n) + " % kabel, og " + pct(st.to, st.n) + " % har mindst to faste teknologier.</p>" +
-      '<p class="svar-k">Mbit/s fra Digitaliseringsstyrelsens Bredbåndskortlægning. ' + (etage ? "Den gælder hele opgangen, så etage og dør ændrer ikke tallene. " : "") + "Prisen er det billigste tilbud med teknologien. Udbyderen skal bekræfte, at den leverer til dig.</p>" +
+      '<p class="svar-k">Mbit/s fra Digitaliseringsstyrelsens Bredbåndskortlægning. ' + (etage ? "Den gælder hele opgangen, så etage og dør ændrer ikke tallene. " : "") + "Prisen er det billigste tilbud med teknologien" + (lev ? " fra en udbyder, der leverer på adressen. 5G og 4G skal udbyderen bekræfte" : ". Udbyderen skal bekræfte, at den leverer til dig") + ".</p>" +
       '<div class="res-knap"><a class="knap" href="#t1">Se de ' + nu + ' tilbud, der passer</a><button type="button" class="knap knap-alm del-knap">Del resultatet</button></div><div class="del-boks" hidden></div>' +
-      '<details class="ud-d"' + (window.innerWidth > 980 ? " open" : "") + '><summary class="ud-s">Udbyder for udbyder</summary><div class="ud"><p class="ud-h"><span class="ud-status">Gennemgår ' + us + ' udbydere …</span></p><ol class="ud-liste">' + (r ? udbydere(r) : "") + "</ol></div></details>" +
-      '<div class="adr-selsk"></div>';
+      '<details class="ud-d"' + (window.innerWidth > 980 ? " open" : "") + '><summary class="ud-s">Udbyder for udbyder</summary><div class="ud"><p class="ud-h"><span class="ud-status">Gennemgår ' + us + ' udbydere …</span></p><ol class="ud-liste">' + (r ? udbydere(r, lev) : "") + "</ol></div></details>" +
+      (lev ? selskaber(lev) : "");
     res.hidden = false;
     if (!stille) tilResultat();
     if (window.bboVisKommune) window.bboVisKommune(valgt.p);
@@ -292,7 +298,6 @@ function init(rod) {
     try { history.replaceState(null, "", "#adr=" + encodeURIComponent(felt.value)); } catch (e) {}
     res.querySelector(".del-knap").addEventListener("click", function () { del(antal, nu, r && r.rader[0]); });
     visStik(nu, r && r.rader[0]);
-    if (api) selskaber(id, h);
   }
 
   /* Scanningen viser opslaget trin for trin: først teknologierne fra kortlægningen, så udbyderne i tabellen. */
@@ -315,9 +320,9 @@ function init(rod) {
     var lg = x.querySelector(".r-logo img"), u = x.getAttribute("data-udbyder");
     return lg ? '<img src="' + lg.getAttribute("src") + '" alt="' + esc(u) + '" style="height:' + Math.round((+lg.getAttribute("height") || 22) * h) + 'px;width:auto">' : "<b>" + esc(u) + "</b>";
   }
-  function tabelResultat(f, stille) {
+  function tabelResultat(f, stille, lev) {
     var sek = rod.closest(".sammenligning") || document.querySelector(".sammenligning"), top5 = !rod.closest(".sammenligning") && document.getElementById("top5");
-    var r = window.bboTaelAdr(f, sek), id = ++scanNr, alle = r.alleRader.length, n = r.rader.length;
+    var r = window.bboTaelAdr(f, sek, lev), id = ++scanNr, alle = r.alleRader.length, n = r.rader.length;
     var m = {}, ud = [];
     r.alleRader.forEach(function (x) { var u = x.getAttribute("data-udbyder"); if (!m[u]) { m[u] = { rk: x, alle: 0, ok: 0 }; ud.push(m[u]); } m[u].alle++; if (r.rader.indexOf(x) >= 0) m[u].ok++; });
     var antal = TEKNO.filter(function (k) { return f[k.ned] > 0; }).length, b = r.rader[0], a = b && b.querySelector(".r-knap a"), k = a && a.cloneNode(true), prov = b && b.querySelector(".r-knap small");
@@ -327,8 +332,8 @@ function init(rod) {
         var v = f[t.ned] || 0;
         return '<li class="' + (v ? "ja" : "nej") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IKON[t.n] + "</svg><span>" + t.n.replace("Mobilt bredbånd", "Mobilt") + '</span><b class="tal">' + (v ? kr(v) : "Nej") + "</b><small>" + (v ? "Mbit/s" : "ikke her") + "</small></li>";
       }).join("") + '</ul><div class="sc-rum"><ul class="sc-ud">' + ud.map(function (o) { return '<li class="' + (o.ok ? "ja" : "nej") + '">' + logo(o.rk, 0.72) + "</li>"; }).join("") + "</ul>" +
-      '<div class="sc-slut">' + (b ? '<div class="sc-b"><div class="sc-l">' + logo(b, 1) + '</div><div class="sc-m"><span>Billigst af dem, der passer</span><b>' + esc(b.getAttribute("data-navn")) + "</b><small>" + esc(b.querySelector(".tek").textContent) + " · " + kr(+b.getAttribute("data-ned")) + "/" + kr(+b.getAttribute("data-op")) + ' Mbit/s</small></div><div class="sc-p"><b class="tal">' + kr(+b.getAttribute("data-aar")) + ' kr.</b><small>første år</small></div><div class="sc-k">' + (k ? k.outerHTML : "") + (prov ? "<small>" + esc(prov.textContent) + "</small>" : "") + "</div></div>" : '<p class="sc-ingen">Ingen af tilbuddene her passer til teknologierne på adressen.</p>') +
-      '<p class="sc-f">' + (n ? '<a href="#' + sek.id + '">Se de ' + n + " tilbud</a>" : "") + '<a href="/#adr=' + encodeURIComponent(felt.value) + '">Se hele adressen</a>' + (n ? "<span>Udbyderen skal bekræfte, at den kan levere.</span>" : "") + '</p></div></div></div>';
+      '<div class="sc-slut">' + (b ? '<div class="sc-b"><div class="sc-l">' + logo(b, 1) + '</div><div class="sc-m"><span>Billigst af dem, der passer</span><b>' + esc(b.getAttribute("data-navn")) + "</b><small>" + esc(b.querySelector(".tek").textContent) + " · " + kr(+b.getAttribute("data-ned")) + "/" + kr(+b.getAttribute("data-op")) + ' Mbit/s</small></div><div class="sc-p"><b class="tal">' + kr(+b.getAttribute("data-aar")) + ' kr.</b><small>første år</small></div><div class="sc-k">' + (k ? k.outerHTML : "") + (prov ? "<small>" + esc(prov.textContent) + "</small>" : "") + "</div></div>" : '<p class="sc-ingen">Ingen af tilbuddene her passer til ' + (lev ? "adressen og dens udbydere" : "teknologierne på adressen") + '.</p>') +
+      '<p class="sc-f">' + (n ? '<a href="#' + sek.id + '">Se de ' + n + " tilbud</a>" : "") + '<a href="/#adr=' + encodeURIComponent(felt.value) + '">Se hele adressen</a>' + (n ? "<span>" + (lev ? "Fiber, kabel og DSL er tjekket hos Digitaliseringsstyrelsen. 5G og 4G skal udbyderen bekræfte." : "Udbyderen skal bekræfte, at den kan levere.") + "</span>" : "") + '</p></div></div></div>';
     res.hidden = false;
     var sc = res.firstChild, tk = sc.querySelectorAll(".sc-tk li"), ul = sc.querySelectorAll(".sc-ud li"), stang = sc.querySelector(".sc-bar i"), t1 = sc.querySelector(".sc-t"), t2 = sc.querySelector(".sc-n");
     var alt = tk.length + ul.length, talt = 0, flade = top5 || sek.querySelector(".tilbud");
@@ -337,7 +342,7 @@ function init(rod) {
       stang.style.width = "100%"; sc.classList.add("faerdig"); felt0.classList.remove("scanner"); res.removeAttribute("aria-busy");
       flade.classList.remove("scannes");
       if (stille) return;
-      window.bboSaetAdr(f, gade());
+      window.bboSaetAdr(f, gade(), lev);
       flade.classList.remove("scannet"); void flade.offsetWidth; flade.classList.add("scannet");
     }
     /* Rul, så hele scanningen kan ses, men lad adressefeltet blive på skærmen. */
@@ -374,10 +379,11 @@ function init(rod) {
   }
   instanser.push({
     felt: felt,
-    modtag: function (tekst, v, f, h, d) {
+    modtag: function (tekst, v, f, h, d, lev) {
       felt.value = tekst; valgt = v; vis([]);
       rod.querySelector(".adr-felt").classList.add("valgt");
-      if (tabel) tabelResultat(f, true); else resultat(f, h, d, true);
+      opslagId++;
+      if (tabel) tabelResultat(f, true, lev); else resultat(f, h, d, true, lev);
     }
   });
 
@@ -424,40 +430,43 @@ function init(rod) {
     stik.classList.add("on");
   }
 
-  function selskaber(id, h) {
-    var boks = res.querySelector(".adr-selsk");
-    boks.innerHTML = "<p>Henter udbydere på adressen fra Digitaliseringsstyrelsen …</p>";
-    hent("/assets/adr/i/" + valgt.p + ".json").then(function (ids) {
-      var linje = ids && ids[valgt.vej];
-      var aid = linje ? linje.split(" ")[h.i] : null;
-      if (!aid) throw new Error("id");
-      if (aid.length === 32) aid = aid.slice(0, 8) + "-" + aid.slice(8, 12) + "-" + aid.slice(12, 16) + "-" + aid.slice(16, 20) + "-" + aid.slice(20);
-      return fetch("/api/udbydere.php?id=" + encodeURIComponent(aid)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
-    }).then(function (d) {
-      if (id !== opslagId) return;
-      var navne = (d && d.udbydere) || [];
-      if (!navne.length) { boks.innerHTML = "<p>Digitaliseringsstyrelsen viser ingen udbydere til private på adressen.</p>"; return; }
-      var noegler = navne.map(navnNoegle);
-      document.querySelectorAll("tr[data-tilbud]").forEach(function (r) {
-        var u = navnNoegle(r.getAttribute("data-udbyder"));
-        var ja = noegler.some(function (n) { return n.indexOf(u) === 0 || u.indexOf(n) === 0; });
-        r.classList.toggle("leverer", ja);
-        var m = r.querySelector(".lev-maerke");
-        if (ja && !m) { r.querySelector(".r-navn").insertAdjacentHTML("beforeend", '<span class="lev-maerke">Leverer til adressen</span>'); }
-        if (!ja && m) m.remove();
+/* Udbydere, der leverer på adressen, pr. teknologi. Ét opslag pr. valgt adresse. Fejler det, vises resultatet uden. */
+  function uuid(x) {
+    if (x.length !== 22) return x.length === 32 ? x.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5") : null;
+    var b = atob(x.replace(/-/g, "+").replace(/_/g, "/") + "=="), t = "";
+    for (var i = 0; i < 16; i++) t += ("0" + b.charCodeAt(i).toString(16)).slice(-2) + (i === 3 || i === 5 || i === 7 || i === 9 ? "-" : "");
+    return t;
+  }
+  function hentLev(v, h) {
+    var opslag = hent("/assets/adr/i/" + v.p + ".json").then(function (ids) {
+      var id = uuid(((ids && ids[v.vej]) || "").split(" ")[h.i] || "");
+      if (!id) throw new Error("id");
+      return fetch("/api/udbydere.php?id=" + id);
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      var lev = {}, n = 0;
+      Object.keys(d.pr_teknologi || {}).forEach(function (t) {
+        var k = /fiber/i.test(t) ? "fiber" : /kabel|coax/i.test(t) ? "coax" : /dsl/i.test(t) ? "dsl" : null;
+        if (k && d.pr_teknologi[t].length) { lev[k] = d.pr_teknologi[t]; n++; }
       });
-      boks.innerHTML = "<p><b>" + navne.length + " udbydere leverer til private på adressen:</b></p><ul class=\"adr-sel\">" +
-        navne.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul><p>Kilde: Digitaliseringsstyrelsen, tjekditnet.dk, opslag " + esc(d.dato || "") + ". Mærket »Leverer til adressen« i tabellen viser dem, der er på listen.</p>";
-      boks.querySelectorAll(".adr-sel li").forEach(function (li) {
-        var n = navnNoegle(li.textContent);
-        var fundet = Array.prototype.some.call(document.querySelectorAll("tr[data-tilbud]"), function (r) {
-          var u = navnNoegle(r.getAttribute("data-udbyder")); return n.indexOf(u) === 0 || u.indexOf(n) === 0;
-        });
-        if (fundet) li.className = "med";
-      });
-    }).catch(function () {
-      if (id === opslagId) boks.innerHTML = '<p>Udbyderne på adressen kunne ikke hentes lige nu. Se dem under »Find udbyder« på <a href="https://tjekditnet.dk/" target="_blank" rel="noopener">tjekditnet.dk</a>.</p>';
+      return n ? lev : null;
     });
+    return Promise.race([opslag, new Promise(function (ok) { setTimeout(function () { ok(null); }, 6000); })]).catch(function () { return null; });
+  }
+  function slaaOp(f, h, d) {
+    if (!api) return resultat(f, h, d, false, null);
+    var id = ++opslagId, v = valgt, ring = rod.querySelector(".adr-felt");
+    ring.classList.add("scanner");
+    hentLev(v, h).then(function (lev) { if (id !== opslagId) return; ring.classList.remove("scanner"); resultat(f, h, d, false, lev); });
+  }
+  function selskaber(lev) {
+    var alle = {}; Object.keys(lev).forEach(function (k) { lev[k].forEach(function (n) { alle[navnNoegle(n)] = 1; }); });
+    return '<div class="adr-selsk"><p><b>' + Object.keys(alle).length + " udbydere leverer fiber, kabel eller DSL på adressen</b></p>" +
+      [["fiber", "Fiber"], ["coax", "Kabel"], ["dsl", "DSL"]].filter(function (x) { return lev[x[0]]; }).map(function (x) {
+        return '<p class="sel-t">' + x[1] + '</p><ul class="adr-sel">' + lev[x[0]].map(function (n) {
+          var a = navnNoegle(n), med = Array.prototype.some.call(document.querySelectorAll('tr[data-tilbud][data-t="' + x[0] + '"]'), function (r) { var u = navnNoegle(r.getAttribute("data-udbyder")); return a.indexOf(u) === 0 || u.indexOf(a) === 0; });
+          return "<li" + (med ? ' class="med"' : "") + ">" + esc(n) + "</li>";
+        }).join("") + "</ul>";
+      }).join("") + '<p class="lille">Kilde: Digitaliseringsstyrelsen, tjekditnet.dk. De blå har jeg priser fra. 5G og 4G står ikke på listen.</p></div>';
   }
 
   /* Skrivemaskine i feltet, så det er tydeligt, hvad man skal gøre */

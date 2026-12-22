@@ -39,7 +39,7 @@ siger det. Brug aldrig sporingslinks fra søstersidernes kanal.
 ## Adressedata
 `adressedata.yml` henter Bredbåndskortlægningen, bygger `assets/adr/` (ikke i git) og uploader den.
 Tjekditnet.dk må ikke scrapes. Udbydere pr. adresse kræver et id fra tjekditnet@digst.dk
-(secret `TJEKDITNET_UID` og `"tjekditnet_api": true` i `data/site.json`).
+(secret `TJEKDITNET_UID`; deploy.yml slår selv opslaget til, når den findes).
 
 ## Secrets
 `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `ADTRACTION_CHANNEL_ID`, `TJEKDITNET_UID`.

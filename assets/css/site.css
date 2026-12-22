@@ -748,3 +748,4 @@ button.knap{font-family:inherit;border:0;cursor:pointer}button.knap-alm{border:1
 .adr-felt input{text-overflow:ellipsis}
 @container (max-width:420px){.sc-n{flex-basis:100%}}
 @media (max-width:600px){.hero-b .tab-adr .adr-knap{padding:0 13px;font-size:14px}.adr .adr-felt.valgt input,.adr.tab-adr .adr-felt.valgt input{padding-left:36px;padding-right:4px;background-position:8px center}.adr-felt.scanner:before,.tab-adr .adr-felt.scanner:before{left:15px}}
+.adr-selsk{margin-top:18px;border-top:1px solid var(--linje);padding-top:16px}.adr-selsk p{margin:0}.adr-selsk .sel-t{font-size:13.5px;color:var(--graa);margin-top:12px}.adr-selsk .adr-sel{margin-top:6px}.adr-selsk .lille{margin-top:12px}

@@ -30,6 +30,13 @@ jobs:
       - name: Pillow til delebilleder
         run: pip install -q pillow
 
+      # Ligger id'et som secret, slås opslaget af udbydere til på siderne
+      - name: Slå udbydere pr. adresse til
+        env:
+          UID_: ${{ secrets.TJEKDITNET_UID }}
+        run: |
+          if [ -n "$UID_" ]; then sed -i 's/"tjekditnet_api": false/"tjekditnet_api": true/' data/site.json; echo "Slået til"; else echo "TJEKDITNET_UID mangler, opslaget er slået fra"; fi
+
       - name: Byg siderne
         run: python3 _build/build.py
 
@@ -102,6 +109,12 @@ jobs:
           echo | openssl s_client -connect bredbaandoverblik.dk:443 -servername bredbaandoverblik.dk 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName || true
           echo "Uden certifikattjek: $(curl -sk --max-time 30 $B/ | grep -o '<title>[^<]*' | head -1 || true)"
           for u in / /billigt-bredbaand/ /bredbaand-uden-binding/ /kabel-bredbaand/ /bredbaand-udbydere/ /hvilket-bredbaand/ /hiper-bredbaand/ /yousee-bredbaand/ /norlys-bredbaand/ /ewii-bredbaand/ /fastspeed-bredbaand/ /om-siden/ /privatliv/ /sitemap.xml /robots.txt /favicon.ico /assets/css/site.min.css /assets/daekning.json; do tjek "$B$u" 200; done
+          if grep -q '"tjekditnet_api": true' data/site.json || [ -f api/config.php ]; then
+            tjek "$B/assets/adr/i/5000.json" 200
+            s=$(curl -s $USIK --max-time 30 "$B/api/udbydere.php?id=0a3f5089-e8f6-32b8-e044-0003ba298018") || true; echo "Udbydere, Vindegade 57: $s"
+            echo "$s" | grep -qi fiber || { echo "::error::Opslaget af udbydere svarer ikke"; fejl=1; }
+            tjek "$B/api/config.php" 403
+          fi
           tjek "$B/coax-bredbaand/" 301
           tjek "http://bredbaandoverblik.dk/" 301
           tjek "$B/findes-ikke/" 404
