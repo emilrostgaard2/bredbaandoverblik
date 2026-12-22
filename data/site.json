@@ -12,8 +12,7 @@
  },
  "soestersider": {
   "fiber": "https://fibernetoverblik.dk/",
-  "5g": "https://5goverblik.dk/",
-  "mobil": "https://telemobil.dk/"
+  "5g": "https://5goverblik.dk/"
  },
  "tjekditnet_api": true,
  "data_verificeret": true

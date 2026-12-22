@@ -48,8 +48,6 @@ def _hvem(c, a):
     return f"{c['e'](a['udbyder_navn'])} {_tek(c, a)} {c['kr'](a['ned'])}/{c['kr'](a['op'])} Mbit/s"
 
 
-def _soester(c, hvad, tekst):
-    return f'<a href="{c["SITE"]["soestersider"][hvad]}" rel="noopener">{tekst}</a>'
 
 
 def _itemlist(c, liste, navn, sti):
@@ -172,7 +170,7 @@ def forside(c):
     k2 = vd("viden-kun-mobil", "hus", "Hvor mange kan ikke få en fast forbindelse?", "Adresser uden fiber, kabel og DSL", kr(t["ingen_fast"]),
             f'<p class="vd-lead">{kr(t["ingen_fast"])} adresser, svarende til {pct(t["ingen_fast"], A)} %, har ingen fast forbindelse i kortlægningen.</p>' +
             _p(f"{kr(t['ingen_fast_fwa'])} af dem kan få fast trådløst bredbånd med en antenne på huset, og {kr(t['ingen_fast_mobil_100'])} har mobilt bredbånd til mindst 100 Mbit/s udendørs. "
-               f"Yderligere {kr(t['kun_xdsl'])} adresser har kun telefonstikket, som lukker. For dem er 5G ofte næste skridt, og dem sammenligner jeg grundigt på {_soester(c, '5g', '5goverblik.dk')}, som jeg også ejer."),
+               f"Yderligere {kr(t['kun_xdsl'])} adresser har kun telefonstikket, som lukker. For dem er 5G ofte næste skridt."),
             f"{kilde(TJEKDITNET, 'Bredbåndskortlægningen')}, egen optælling")
     dsl = [a for a in T if a["teknologi"] == "dsl"]
     k3 = vd("viden-dsl", "kal", "Kan jeg stadig få bredbånd via telefonstikket?", "Status på DSL og kobbernettet", f"{pct(t['xdsl'], A)} %",
@@ -216,7 +214,7 @@ def forside(c):
         ("Er kabel og coax det samme?",
          'Ja. Begge ord betyder bredbånd gennem antennestikket. Nogle udbydere kalder det HybridFiber, fordi der er fiber frem til gadeskabet. Læs mere på siden om <a href="/kabel-bredbaand/">kabel bredbånd</a>.'),
         ("Skal jeg vælge fiber eller 5G?",
-         f"Kan du få fiber eller kabel, er forbindelsen mindre afhængig af vejr, vægge og master. 5G er nemt, hvis du flytter ofte eller mangler en fast forbindelse. Jeg går i dybden på {_soester(c, 'fiber', 'fibernetoverblik.dk')} og {_soester(c, '5g', '5goverblik.dk')}, som har samme ejer som denne side."),
+         f"Kan du få fiber eller kabel, er forbindelsen mindre afhængig af vejr, vægge og master. 5G er nemt, hvis du flytter ofte eller mangler en fast forbindelse."),
         ("Hvad er det billigste bredbånd uden binding?",
          f"{_hvem(c, ub)} med {kr(ub['aar1'])} kr. det første år." if ub else "Der er ingen tilbud uden binding lige nu."),
         ("Hvor tit bliver priserne opdateret?",
@@ -342,8 +340,7 @@ def billigt(c):
     gr = [a for a in T if isinstance(a.get("data"), int)]
     v3 = vd("viden-data", "net", "Er billigt trådløst bredbånd med datagrænse nok?", "Tilbud med et loft over forbruget", f"{min(a['data'] for a in gr)} GB" if gr else "–",
             f'<p class="vd-lead">{len(gr)} af de trådløse tilbud har et loft på {" eller ".join(kr(x) + " GB" for x in sorted({a["data"] for a in gr}))} om måneden. Fiber, kabel og DSL i tabellen sælges uden et oplyst loft.</p>' +
-            _p(f"Se dit nuværende forbrug hos din udbyder, før du vælger et loft. Med fri data starter 5G ved {kr(min(a['aar1'] for a in g5 if a.get('data') == 'fri'))} kr. det første år. "
-               f"Datagrænser på alle 5G-tilbud finder du på {_soester(c, '5g', '5goverblik.dk')}, min side kun om 5G."), "tilbuddene i tabellen") if gr else ""
+            _p(f"Se dit nuværende forbrug hos din udbyder, før du vælger et loft. Med fri data starter 5G ved {kr(min(a['aar1'] for a in g5 if a.get('data') == 'fri'))} kr. det første år."), "tilbuddene i tabellen") if gr else ""
     hn = [(x["net"], p[2], p[3]) for x in S["hiper"].get("net_priser", []) for p in x["priser"] if p[0] == 1000]; hn.sort(key=lambda x: x[1])
     v4 = vd("viden-fra-pris", "kvit", "Hvad betyder »fra« foran prisen?", "Samme udbyder kan have flere priser", f"{hn[0][1]}-{hn[-1][1]} kr.",
             f'<p class="vd-lead">At prisen gælder nogle adresser. Hipers fiber på 1.000 Mbit/s koster fra {hn[0][1]} kr. på {e(hn[0][0])} til {hn[-1][1]} kr. på {e(hn[-1][0])} efter kampagnen.</p>' +
@@ -447,7 +444,7 @@ def uden_binding(c):
         ("Hvilke udbydere har bredbånd uden binding?", f"Lige nu {c['selskabsnavne'](U)}. Listen følger med, når tilbuddene ændrer sig."),
         ("Er bredbånd uden binding dyrere?", f"Som regel det første år. Det billigste uden binding koster {kr(b['aar1'])} kr. mod {kr(m['aar1'])} kr. med binding. Efter kampagnerne er forskellen mindre."),
         ("Er der oprettelse på bredbånd uden binding?", (f"Ikke på nogen af de {len(U)} tilbud." if not any(a.get("oprettelse") for a in U) else f"{sum(1 for a in U if a.get('oprettelse'))} af {len(U)} tilbud har oprettelse. Den tæller med i prisen for første år.")),
-        ("Hvad vælger jeg til en studiebolig eller et sommerhus?", f"Tæl månederne først, og brug tabellen over perioder. Vil du tage forbindelsen med dig, er trådløst det nemmeste. 5G til sommerhuset har sin egen side på {_soester(c, '5g', '5goverblik.dk')}."),
+        ("Hvad vælger jeg til en studiebolig eller et sommerhus?", f"Tæl månederne først, og brug tabellen over perioder. Vil du tage forbindelsen med dig, er trådløst det nemmeste."),
     ]
     ind = (c["kort_svar"](ks) + c["tilbudstabel"](U, "Bredbånd uden bindingsperiode", "/bredbaand-uden-binding/", synlige=10, adresse=True, undertekst="Opsigelsesvarslet gælder stadig.") + regn + v +
            '<section class="boks-hvid"><h2>Tre spørgsmål, før du vælger binding fra</h2><ol class="trin"><li><strong>Skal du flytte?</strong> Spørg, om abonnementet kan flytte med. Hiper tager 99 kr. for at flytte kabel og 299 kr. for fiber.</li>'
@@ -478,7 +475,7 @@ def kabel(c):
                f"Det skriver EWII, som sender en tekniker gratis, hvis dit stik er for gammelt ({kilde(EWII_KABEL, 'ewii.dk')}).") + "</section>")
     kf = ('<section class="boks-hvid"><h2>Kabel eller fiber?</h2><div class="valg"><div><h3>Kabel passer, når</h3><p>du mest henter og streamer, bor i lejlighed med antennestik, eller ikke vil have gravet.</p>'
           f'<p>Billigst: {_hvem(c, b)}, {kr(b["aar1"])} kr. første år.</p></div><div><h3>Fiber passer, når</h3><p>du sender store filer, holder mange videomøder eller vil have samme fart begge veje.</p><p>Billigst: {_hvem(c, bf)}, {kr(bf["aar1"])} kr. første år.</p></div></div>' +
-          _p(f"På {kr(t['kabel_uden_fiber'])} adresser er der kabel, men ingen fiber. Dér er antennestikket den hurtigste vej i væggen. Har du begge dele, så sammenlign fiberudbyderne på {_soester(c, 'fiber', 'fibernetoverblik.dk')}, som jeg også står bag.") + "</section>")
+          _p(f"På {kr(t['kabel_uden_fiber'])} adresser er der kabel, men ingen fiber. Dér er antennestikket den hurtigste vej i væggen.") + "</section>")
     dk = ('<section class="boks-hvid"><h2>Her er kabel mest udbredt</h2>' + _p(f"Kabelnettet følger de steder, hvor der blev lagt antenneanlæg. {kr(t['kabel_1000'])} adresser, {pct(t['kabel_1000'], t['kabel'])} % af dem med kabel, er registreret med 1.000 Mbit/s eller mere.") +
           '<div class="to" style="margin:0"><div>' + _tab(["Højest", "Kabel", "Fiber"], st(kh[:6]), "Kommuner med mest kabel", "enkel dk-t") + "</div><div>" + _tab(["Lavest", "Kabel", "Fiber"], st(kh[-6:][::-1]), "Kommuner med mindst kabel", "enkel dk-t") +
           f'</div></div><p class="lille">Andel af adresser. Hele landet ligger på <a href="/#daekning-kort">kortet på forsiden</a>.</p></section>')
@@ -527,8 +524,7 @@ def udbydere(c):
             "norlys": "har fiber, kabel og 5G, og låner dig en router uden beregning.", "ewii": "kører uden binding på både fiber og kabel, med en måneds varsel.",
             "fastspeed": "har kabel med op til 2.000 Mbit/s og fiber med 1.000 Mbit/s til ens intropris."}
     kort = ('<section class="boks-hvid"><h2>Fem udbydere med både fiber og kabel</h2><ul>' +
-            "".join(f'<li><a href="/{s}-bredbaand/"><b>{e(S[s]["navn"])}</b></a> {tx}</li>' for s, tx in besk.items()) + "</ul>" +
-            _p(f"Sælger udbyderen kun fiber, har jeg den på {_soester(c, 'fiber', 'fibernetoverblik.dk')}. Dem med kun 5G står på {_soester(c, '5g', '5goverblik.dk')}. Begge sider er mine.") + "</section>")
+            "".join(f'<li><a href="/{s}-bredbaand/"><b>{e(S[s]["navn"])}</b></a> {tx}</li>' for s, tx in besk.items()) + "</ul>" + "</section>")
     ks_rk = "".join(f'<tr><th scope="row">{e(S[s]["navn"])}</th><td>{e(f["kundeservice"] if f.get("kundeservice") else "Telefon " + f["telefon"])}</td><td>{kilde(f["url"], "Kilde")}</td></tr>'
                     for s in sl for f in [next((x for x in S[s].get("fakta", {}).values() if x.get("kundeservice") or x.get("telefon")), None)] if f)
     kund = ('<section class="boks-hvid"><h2>Sådan får du fat i dem</h2>' + _tab(["Udbyder", "Kundeservice", ""], ks_rk, "Kundeservice hos udbydere af bredbånd", "enkel") + '<p class="lille">Kun udbydere, der skriver det på de sider, jeg har læst.</p></section>')
@@ -620,14 +616,8 @@ def selskabssider(c):
                        f'</tbody></table><p class="lille">{kilde(f["url"], f["url"].split("/")[2].replace("www.", ""))}, aflæst {c["dato"](f["aflaest"])}</p>')
         geb = "".join(f'<h3>{l}</h3><table class="enkel"><tbody>' + "".join(f'<tr><th scope="row">{e(a_)}</th><td>{e(v_)}</td></tr>' for a_, v_ in s[k]["linjer"]) + f'</tbody></table><p class="lille">{kilde(s[k]["kilde"], "Kilde")}, aflæst {c["dato"](s[k]["aflaest"])}</p>'
                       for k, l in (("gebyrer", "Fiber"), ("gebyrer_coax", "Kabel")) if s.get(k))
-        dyb = []
-        if "fiber" in teks and sl in ("hiper", "ewii"):
-            dyb.append(f'<a href="{c["SITE"]["soestersider"]["fiber"]}{sl}-fibernet/" rel="noopener">{e(n)} fibernet</a>')
-        if "5g" in teks and sl in ("hiper", "norlys"):
-            dyb.append(f'<a href="{c["SITE"]["soestersider"]["5g"]}{sl}-5g-internet/" rel="noopener">{e(n)} 5G-internet</a>')
-        dyb_t = f"<p>Mere om én teknologi: {' og '.join(dyb)}. De sider ejer jeg også.</p>" if dyb else ""
         ind = (c["kort_svar"](ks) + c["tilbudstabel"](g, f"{e(c['gen'](n))} tilbud på bredbånd", f"/{sl}-bredbaand/", synlige=8, filtre=False) +
-               f'<section class="boks-hvid"><h2>Det skal du vide om {e(n)}</h2>{_p(*x["om"])}<div class="valg"><div><h3>Vælg {e(n)}, hvis</h3><p>{x["vaelg"]}</p></div><div><h3>Hold øje med</h3><p>{x["pas"]}</p></div></div>{dyb_t}</section>' +
+               f'<section class="boks-hvid"><h2>Det skal du vide om {e(n)}</h2>{_p(*x["om"])}<div class="valg"><div><h3>Vælg {e(n)}, hvis</h3><p>{x["vaelg"]}</p></div><div><h3>Hold øje med</h3><p>{x["pas"]}</p></div></div></section>' +
                (_net_hiper(c, s) if sl == "hiper" else "") + (f'<section class="boks-hvid"><h2>Udstyr og vilkår hos {e(n)}</h2>{fk}</section>' if fk else "") +
                (f'<section class="boks-hvid"><h2>Gebyrer hos {e(n)}</h2>{geb}</section>' if geb else "") +
                f'<p><a class="lnk" href="/bredbaand-udbydere/">Alle udbydere af bredbånd</a></p>' + c["faqblok"](x["faq"], f"/{sl}-bredbaand/", f"Spørgsmål om {e(n)} bredbånd"))
@@ -664,12 +654,12 @@ def hvilket(c):
     v = _viden("Fordele og svagheder ved hver teknologi", "Kort svar først, tal og kilde bagefter.", [
         vd("viden-fiber", "net", "Hvornår er fiber det rigtige?", "Høj upload og jævn hastighed", f"{pct(t['fiber'], A)} %",
            f'<p class="vd-lead">Når flere arbejder hjemme, eller du sender meget. {pct(t["fiber_1000"], t["fiber"])} % af adresserne med fiber kan få 1.000 Mbit/s eller mere.</p>' +
-           _p(f"Er fiberen ikke ført ind i huset, skal der graves, og det kan koste ekstra pr. meter. Hvad det løber op i, og hvem der ejer nettet hos dig, har jeg skrevet om på {_soester(c, 'fiber', 'fibernetoverblik.dk')}."), kilde(TJEKDITNET, "Bredbåndskortlægningen")),
+           _p(f"Er fiberen ikke ført ind i huset, skal der graves, og det kan koste ekstra pr. meter. Spørg udbyderen om prisen, før du bestiller."), kilde(TJEKDITNET, "Bredbåndskortlægningen")),
         vd("viden-kabel", "boks", "Hvornår giver kabel mest mening?", "Lav pris og ingen gravning", f"{pct(t['kabel'], A)} %",
            f'<p class="vd-lead">Når stikket allerede sidder der, og prisen er lavere end for fiber. {pct(t["kabel_1000"], t["kabel"])} % af kabeladresserne er registreret til mindst 1.000 Mbit/s.</p>' + _p("Hastigheden er delt med kvarteret, så udbyderne skriver »op til«. Mærker du fald om aftenen, så mål med kabel fra routeren, før du klager."), kilde(TJEKDITNET, "Bredbåndskortlægningen")),
         vd("viden-5g", "pil", "Hvornår er 5G nok?", "Hurtigt i gang, men følsomt for placering", f"{pct(t['mobil_1000'], A)} %",
            f'<p class="vd-lead">Når du er alene eller to, og routeren kan stå ved et vindue. {pct(t["mobil_1000"], A)} % af adresserne står til 1.000 Mbit/s mobilt, men det er målt udendørs.</p>' +
-           _p(f"Vægge og afstand til masten tager en del af farten. Brug fortrydelsesretten til at prøve det af. Router, placering og datagrænser gennemgår jeg på {_soester(c, '5g', '5goverblik.dk')}."), kilde(TJEKDITNET, "Bredbåndskortlægningen")),
+           _p(f"Vægge og afstand til masten tager en del af farten. Brug fortrydelsesretten til at prøve det af."), kilde(TJEKDITNET, "Bredbåndskortlægningen")),
         vd("dsl", "kal", "Kan DSL stadig svare sig?", "Telefonstikket er på vej ud", "2029",
            f'<p class="vd-lead">Kun midlertidigt. TDC NET slukker kobbernettet i etaper og venter at være færdig i løbet af 2029.</p>' + _p((f"Det eneste DSL-tilbud, jeg har fundet med åben pris, er {e(bi['DSL']['udbyder_navn'])} til {kr(bi['DSL']['pris'])} kr./md. plus {kr(bi['DSL']['oprettelse'])} kr. i oprettelse. " if "DSL" in bi else "") + "På TDC NET's side kan du slå op, om der er en lukkedato for din adresse."), kilde(KOBBER, "TDC NET om kobbernettet")),
         vd("viden-fwa", "hus", "Hvad er fast trådløst bredbånd?", "Antenne på huset, mast i nærheden", kr(t["fwa"]),
@@ -719,8 +709,8 @@ def om_siden(c):
         "Provision flytter ikke et tilbud op. Den eneste undtagelse er, når to tilbud koster præcis det samme: Så står annoncøren først.")
     ind = (c["kort_svar"](ks) + '<section class="boks-hvid" id="emil"><h2>Hvem ejer siden?</h2>'
            f'<p class="om-foto"><img src="/assets/billeder/emil-rostgaard-320.webp" width="160" height="160" alt="{e(S["ejer"])}" decoding="async"></p>' +
-           _p(f"Jeg hedder {e(S['ejer'])} og ejer {e(S['firma'])}. Jeg står også bag {_soester(c, 'fiber', 'fibernetoverblik.dk')} om fiber, {_soester(c, '5g', '5goverblik.dk')} om 5G og {_soester(c, 'mobil', 'telemobil.dk')} om mobilabonnementer.",
-              "Bredbåndoverblik er til dig, der ikke har valgt teknologi endnu. De to andre går i dybden med hver deres.",
+           _p(f"Jeg hedder {e(S['ejer'])} og ejer {e(S['firma'])}.",
+              "Bredbåndoverblik er til dig, der ikke har valgt teknologi endnu.",
               f"Skriv til {e(S['kontakt'])}, hvis noget er forkert. Et link til udbyderens side gør det hurtigt at rette.") + f'<p><a href="{c["LINKEDIN"]}" rel="me noopener">Min profil på LinkedIn</a></p></section>' +
            '<section class="boks-hvid" id="metode"><h2>Sådan bliver tallene til</h2><ol class="trin">'
            f"<li><strong>Feed.</strong> {len(T) - hand} af {len(T)} tilbud kommer fra udbydernes datafeed hos Adtraction. Det hentes to gange i døgnet, sidst {c['dato'](c['FEED']['hentet'])}.</li>"

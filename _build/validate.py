@@ -22,8 +22,8 @@ FORBUDT = ["afgørende", "uanset om du", "skræddersyet", "i sidste ende", "kort
 # Andre sammenligningssider må der ikke linkes til
 SAMMENLIGNERE = ["internet-udbydere.dk", "bredbaandsguiden", "tjekbredbaand", "giraffy", "pricerunner",
                  "mobilsiden.dk", "samlino", "bytt.no", "//bredbaand.dk", "bredbånd.dk", "billigtbredbaand", "billigstbredbaand", "internetmatch", "prispanda", "speedtest"]
-# Ejerens egne søstersider er tilladt, når siden skriver åbent, at de har samme ejer
-SOESTERSIDER = ["https://fibernetoverblik.dk/", "https://5goverblik.dk/", "https://telemobil.dk/"]
+# Ejerens egne søstersider må kun linkes i forfatterboksen på forsiden, hvor ejerskabet står åbent
+SOESTERSIDER = ["https://fibernetoverblik.dk/", "https://5goverblik.dk/"]
 SAETNINGER = {}
 
 fejl = []
@@ -254,9 +254,10 @@ def main():
         if url != "/privatliv/" and re.search(r"\b(vi|vores|os)\b", synlig, re.I):
             m_ = re.search(r"\b(vi|vores|os)\b", synlig, re.I)
             fejl.append(f"{url}: »{m_.group(1)}« i teksten (skriv i første person ental) — »{synlig[max(0, m_.start()-40):m_.end()+30]}«".replace(" — ", ": "))
-        main_ = re.search(r"<main.*?</main>", html, re.S)
-        if main_ and any(x in main_.group(0) for x in SOESTERSIDER) and not re.search(r"ejer|min side|mine|står bag", synlig):
-            fejl.append(f"{url}: link til søsterside uden, at ejerskabet står åbent")
+        if url != "/" and any(x in html for x in SOESTERSIDER):
+            fejl.append(f"{url}: søstersider må kun linkes på forsiden")
+        if url == "/" and "Jeg står også bag" not in synlig:
+            fejl.append("/: ejerskabet af søstersiderne mangler i forfatterboksen")
         if re.search(r"\bmdr\.\.|\b(jan|feb|mar|apr|jun|jul|aug|sep|okt|nov|dec)\.\.", synlig):
             fejl.append(f"{url}: dobbelt punktum efter forkortelse")
         for m_ in re.finditer(r'\bid="(\d[^"]*)"', html):

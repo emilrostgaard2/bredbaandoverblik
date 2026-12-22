@@ -345,8 +345,6 @@ FOD = [
                     ("/hvilket-bredbaand/", "Hvilket bredbånd skal jeg vælge?")]),
     ("Udbydere", [("/bredbaand-udbydere/", "Alle udbydere"), ("/hiper-bredbaand/", "Hiper bredbånd"), ("/yousee-bredbaand/", "YouSee bredbånd"),
                   ("/norlys-bredbaand/", "Norlys bredbånd"), ("/ewii-bredbaand/", "EWII bredbånd"), ("/fastspeed-bredbaand/", "Fastspeed bredbånd")]),
-    ("Mine andre sider", [(SITE["soestersider"]["fiber"], "Fibernetoverblik"), (SITE["soestersider"]["5g"], "5goverblik"),
-                          (SITE["soestersider"]["mobil"], "Telemobil")]),
     ("Om", [("/om-siden/", "Om siden"), ("/om-siden/#metode", "Metode"), ("/om-siden/#annoncer", "Annoncer"),
             ("/privatliv/", "Privatliv og cookies")]),
 ]
@@ -380,7 +378,7 @@ def footer():
         "".join(f'<li><a href="{h}"{" rel=\"noopener\"" if h.startswith("http") else ""}>{e(t)}</a></li>' for h, t in l) + "</ul></div>"
         for o, l in FOD)
     return f"""<footer class="fod" data-fast>
- <div class="w fod-in"><div class="fod-om"><p class="mærke mærke-lys">{MÆRKE_SVG}{MÆRKE_T}</p><p>Alle slags bredbånd til hjemmet på én side. Ejes af {e(SITE['firma'])}, {cvr_link()}, der også ejer Fibernetoverblik, 5goverblik og Telemobil.</p></div>{kol}</div>
+ <div class="w fod-in"><div class="fod-om"><p class="mærke mærke-lys">{MÆRKE_SVG}{MÆRKE_T}</p><p>Alle slags bredbånd til hjemmet på én side. Ejes af {e(SITE['firma'])}, {cvr_link()}.</p></div>{kol}</div>
 </footer>"""
 
 
@@ -682,11 +680,18 @@ def cvr_link():
     return f'<a href="{CVR_URL}" rel="noopener" target="_blank">CVR {SITE["cvr"]}</a>'
 
 
-def forfatterboks():
+def soester(noegle):
+    """Link til en af ejerens egne søstersider. Bruges kun i forfatterboksen på forsiden."""
+    u = SITE["soestersider"][noegle]
+    return f'<a href="{e(u)}" rel="noopener">{e(u.split("//")[1].strip("/"))}</a>'
+
+
+def forfatterboks(sti):
+    soestre = f' Jeg står også bag {soester("fiber")} og {soester("5g")}.' if sti == "/" else ""
     return (f'<aside class="forfatter" data-fast aria-label="Om forfatteren"><img class="forf-foto" src="/assets/billeder/emil-rostgaard-96.webp" '
             f'width="54" height="54" alt="{e(SITE["ejer"])}" loading="lazy" decoding="async">'
             f'<div><p class="forf-navn"><a href="/om-siden/#emil">{e(SITE["ejer"])}</a> · <a href="{LINKEDIN}" rel="me noopener">LinkedIn</a></p>'
-            f'<p>Ejer af {e(SITE["firma"])}, {cvr_link()}, og af Bredbåndoverblik. Fandt du en pris, der ikke passer? '
+            f'<p>Ejer af {e(SITE["firma"])}, {cvr_link()}, og af Bredbåndoverblik.{soestre} Fandt du en pris, der ikke passer? '
             f'Send et link til {e(SITE["kontakt"])}, så retter jeg den.</p><p><a href="/om-siden/#regler">Regler for indholdet</a> · '
             f'<a href="/om-siden/#annoncer">Hvad jeg tjener på</a></p></div></aside>')
 
@@ -737,7 +742,7 @@ def shell(*, sti, titel, beskrivelse, h1, krumme, indhold, faq=None, noindex=Fal
             afs.append((hid, ren))
             return f"<h2{attr}>{txt}</h2>"
         indhold = re.sub(r"<h2([^>]*)>(.*?)</h2>", _h2, indhold, flags=re.S)
-        indhold = indhold + kildeliste(indhold) + forfatterboks()
+        indhold = indhold + kildeliste(indhold) + forfatterboks(sti)
         if len(afs) >= 6:
             toc = ('<nav class="toc" aria-label="Indhold på siden"><details><summary class="toc-s"><span class="toc-t">På siden</span>'
                    f'<span class="toc-n">{len(afs)} afsnit</span></summary><ol>' +
