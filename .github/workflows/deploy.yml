@@ -93,8 +93,12 @@ jobs:
         run: |
           sleep 10
           fejl=0
-          tjek() { k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$1"); echo "$1 $k"; [ "$k" = "$2" ] || fejl=1; }
+          tjek() { k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$1") || true; echo "$1 $k"; [ "$k" = "$2" ] || fejl=1; }
           B=https://bredbaandoverblik.dk
+          echo "DNS: $(getent hosts bredbaandoverblik.dk || true)"
+          curl -sS -o /dev/null --max-time 30 $B/ || echo "::warning::https svarer ikke rent. Tjek certifikatet (SSL) hos Simply"
+          echo | openssl s_client -connect bredbaandoverblik.dk:443 -servername bredbaandoverblik.dk 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName || true
+          echo "Uden certifikattjek: $(curl -sk --max-time 30 $B/ | grep -o '<title>[^<]*' || true)"
           for u in / /billigt-bredbaand/ /bredbaand-uden-binding/ /kabel-bredbaand/ /bredbaand-udbydere/ /hvilket-bredbaand/ /hiper-bredbaand/ /yousee-bredbaand/ /norlys-bredbaand/ /ewii-bredbaand/ /fastspeed-bredbaand/ /om-siden/ /privatliv/ /sitemap.xml /robots.txt /favicon.ico /assets/css/site.min.css /assets/daekning.json; do tjek "$B$u" 200; done
           tjek "$B/coax-bredbaand/" 301
           tjek "http://bredbaandoverblik.dk/" 301

@@ -1123,6 +1123,8 @@ def skriv_filer():
     with open(os.path.join(ROD, ".htaccess"), "w", encoding="utf-8") as f:
         f.write(f"""# Bygget af _build/build.py
 RewriteEngine On
+# Certifikatudstedelse må ikke sendes videre
+RewriteRule ^\\.well-known/ - [L]
 RewriteCond %{{HTTPS}} off [OR]
 RewriteCond %{{HTTP_HOST}} ^www\\. [NC]
 RewriteRule ^ https://{DOM}%{{REQUEST_URI}} [L,R=301]
