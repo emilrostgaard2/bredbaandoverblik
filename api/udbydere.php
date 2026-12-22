@@ -8,6 +8,7 @@
  * Ligger GitHub-secret TJEKDITNET_UID, skriver deploy-workflowet den i config.php (ikke i git).
  */
 declare(strict_types=1);
+ini_set('display_errors', '0');   // en advarsel foran svaret gør JSON ulæselig
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');
 
@@ -49,7 +50,6 @@ if (function_exists('curl_init')) {
     curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 7, CURLOPT_CONNECTTIMEOUT => 3, CURLOPT_USERAGENT => 'bredbaandoverblik.dk adressetjek']);
     $xml = curl_exec($c);
     if (curl_getinfo($c, CURLINFO_HTTP_CODE) !== 200) $xml = false;
-    curl_close($c);
 } else {
     $xml = @file_get_contents($url, false, stream_context_create(['http' => ['timeout' => 7, 'header' => "User-Agent: bredbaandoverblik.dk adressetjek\r\n"]]));
 }

@@ -104,7 +104,7 @@ jobs:
           for u in / /billigt-bredbaand/ /bredbaand-uden-binding/ /kabel-bredbaand/ /bredbaand-udbydere/ /hvilket-bredbaand/ /hiper-bredbaand/ /yousee-bredbaand/ /norlys-bredbaand/ /ewii-bredbaand/ /fastspeed-bredbaand/ /om-siden/ /privatliv/ /sitemap.xml /robots.txt /favicon.ico /assets/css/site.min.css /assets/daekning.json; do tjek "$B$u" 200; done
           tjek "$B/assets/adr/i/5000.json" 200
           s=$(curl -s $USIK --max-time 30 "$B/api/udbydere.php?id=0a3f5089-e8f6-32b8-e044-0003ba298018") || true; echo "Udbydere, Vindegade 57: $s"
-          echo "$s" | grep -qi fiber || { echo "::error::Opslaget af udbydere svarer ikke"; fejl=1; }
+          echo "$s" | python3 -c 'import json,sys; sys.exit("Fiber" not in json.load(sys.stdin)["pr_teknologi"])' || { echo "::error::Opslaget af udbydere svarer ikke"; fejl=1; }
           [ ! -f api/config.php ] || tjek "$B/api/config.php" 403
           tjek "$B/coax-bredbaand/" 301
           tjek "http://bredbaandoverblik.dk/" 301
