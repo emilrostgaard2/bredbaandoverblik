@@ -446,7 +446,7 @@ function init(rod) {
       var lev = {}, n = 0;
       Object.keys(d.pr_teknologi || {}).forEach(function (t) {
         var k = /fiber/i.test(t) ? "fiber" : /kabel|coax/i.test(t) ? "coax" : /dsl/i.test(t) ? "dsl" : null;
-        if (k && d.pr_teknologi[t].length) { lev[k] = d.pr_teknologi[t]; n++; }
+        if (k && d.pr_teknologi[t].length) { var set = {}; lev[k] = d.pr_teknologi[t].filter(function (x) { x = navnNoegle(x); return set[x] ? false : (set[x] = true); }); n++; }   // samme navn kan stå med to stavemåder
       });
       if (n && d.mobil) lev._mobil = d.mobil;
       return n ? lev : null;

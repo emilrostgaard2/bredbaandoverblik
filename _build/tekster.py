@@ -158,7 +158,7 @@ def forside(c):
              '<li><strong>Vælg vej ind i boligen.</strong> Har du både fiber og kabel, så se på upload. Sender du store filer, eller arbejder flere hjemme, betyder den mere end download.</li>'
              '<li><strong>Regn over den tid, du bliver.</strong> Skift mellem 6, 12 og 24 måneder over tabellen. Rækkefølgen ændrer sig, når introprisen er brugt op.</li>'
              '<li><strong>Sæt kryds ved to eller tre.</strong> Så ser du dem ved siden af hinanden med binding, oprettelse og slutdato for kampagnen.</li>'
-             '<li><strong>Bekræft hos udbyderen.</strong> Kortlægningen viser teknologien, ikke altid hvem der leverer den.</li></ol></section>')
+             '<li><strong>Bekræft hos udbyderen.</strong> Listen for adressen bygger på det, udbyderne selv har indberettet, så lad dem svare endeligt, før du siger noget op.</li></ol></section>')
 
     # Videns-dropdowns
     k1 = vd("viden-kabel-fiber", "hast", "Er kabel eller fiber hurtigst på en adresse, der har begge?", "Talt op på adresser med begge dele",
