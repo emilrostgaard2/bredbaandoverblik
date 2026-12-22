@@ -272,8 +272,8 @@ function init(rod) {
 
   function resultat(f, h, d, stille) {
     if (!stille) instanser.forEach(function (x) { if (x.felt !== felt) x.modtag(felt.value, valgt, f, h, d); });
-    var r = window.bboSaetAdr ? window.bboSaetAdr(f) : null;
-    if (tabel) return tabelResultat(f, r);
+    if (tabel) return tabelResultat(f, false);
+    var r = window.bboSaetAdr ? window.bboSaetAdr(f, gade()) : null;
     var id = ++opslagId, st = statistik(d);
     var antal = TEKNO.filter(function (k) { return f[k.ned] > 0; }).length;
     var nu = r ? r.rader.length : 0, us = r ? new Set(r.alleRader.map(function (x) { return x.getAttribute("data-udbyder"); })).size + uden.length : 0;
@@ -288,25 +288,96 @@ function init(rod) {
     if (!stille) tilResultat();
     if (window.bboVisKommune) window.bboVisKommune(valgt.p);
     res.classList.remove("ny"); void res.offsetWidth; res.classList.add("ny");
-    var ub = res.querySelector(".ud"); if (ub) gennemgaa(ub, us);
+    var ub = res.querySelector(".ud"); scanKort(function () { if (ub) gennemgaa(ub, us); });
     try { history.replaceState(null, "", "#adr=" + encodeURIComponent(felt.value)); } catch (e) {}
     res.querySelector(".del-knap").addEventListener("click", function () { del(antal, nu, r && r.rader[0]); });
     visStik(nu, r && r.rader[0]);
     if (api) selskaber(id, h);
   }
 
-  function tabelResultat(f, r) {
-    var l = TEKNO.filter(function (k) { return f[k.ned] > 0; }).map(function (k) { return k.n.toLowerCase().replace("dsl", "DSL") + " " + kr(f[k.ned]); });
-    res.innerHTML = "<b>" + esc(felt.value) + "</b>: " + (l.length ? l.join(", ") + " Mbit/s." : "ingen teknologier registreret.") +
-      (r ? " <b>" + r.rader.length + " af " + r.alleRader.length + "</b> tilbud passer." : "");
-    res.classList.toggle("nej", !l.length); res.hidden = false;
+  /* Scanningen viser opslaget trin for trin: først teknologierne fra kortlægningen, så udbyderne i tabellen. */
+  var scanNr = 0, felt0 = rod.querySelector(".adr-felt");
+  var IKON = {
+    "Fiber": '<path d="M3 12h5l3-6 4 12 2-6h4"/>', "Kabel": '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/>',
+    "Mobilt bredbånd": '<path d="M5 12a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r=".8"/>',
+    "DSL": '<rect x="5" y="5" width="14" height="13" rx="2"/><path d="M9 9h6v4h-2v2h-2v-2H9z"/>',
+    "Fast trådløst": '<path d="M12 21V9M8 21h8M7 11a6 6 0 0 1 0-8M17 11a6 6 0 0 0 0-8"/><circle cx="12" cy="7" r="1.5"/>' };
+  function gade() { return felt.value.replace(/,.*$/, ""); }
+  function trin(id, pause, antal, goer, slut) {
+    var i = 0;
+    (function naeste() {
+      if (id !== scanNr) return;
+      if (i >= antal) return slut();
+      goer(i++); setTimeout(naeste, pause);
+    })();
+  }
+  function logo(x, h) {
+    var lg = x.querySelector(".r-logo img"), u = x.getAttribute("data-udbyder");
+    return lg ? '<img src="' + lg.getAttribute("src") + '" alt="' + esc(u) + '" style="height:' + Math.round((+lg.getAttribute("height") || 22) * h) + 'px;width:auto">' : "<b>" + esc(u) + "</b>";
+  }
+  function tabelResultat(f, stille) {
+    var sek = rod.closest(".sammenligning") || document.querySelector(".sammenligning"), top5 = !rod.closest(".sammenligning") && document.getElementById("top5");
+    var r = window.bboTaelAdr(f, sek), id = ++scanNr, alle = r.alleRader.length, n = r.rader.length;
+    var m = {}, ud = [];
+    r.alleRader.forEach(function (x) { var u = x.getAttribute("data-udbyder"); if (!m[u]) { m[u] = { rk: x, alle: 0, ok: 0 }; ud.push(m[u]); } m[u].alle++; if (r.rader.indexOf(x) >= 0) m[u].ok++; });
+    var antal = TEKNO.filter(function (k) { return f[k.ned] > 0; }).length, b = r.rader[0], a = b && b.querySelector(".r-knap a"), k = a && a.cloneNode(true), prov = b && b.querySelector(".r-knap small");
+    if (k && k.classList.contains("knap-alm")) k.textContent = "Gå til " + b.getAttribute("data-udbyder");
+    res.innerHTML = '<div class="sc"><div class="sc-h"><b class="sc-t">Scanner ' + esc(gade()) + '</b><span class="sc-n"></span></div><div class="sc-bar"><i></i></div>' +
+      '<ul class="sc-tk">' + TEKNO.map(function (t) {
+        var v = f[t.ned] || 0;
+        return '<li class="' + (v ? "ja" : "nej") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IKON[t.n] + "</svg><span>" + t.n.replace("Mobilt bredbånd", "Mobilt") + '</span><b class="tal">' + (v ? kr(v) : "Nej") + "</b><small>" + (v ? "Mbit/s" : "ikke her") + "</small></li>";
+      }).join("") + '</ul><div class="sc-rum"><ul class="sc-ud">' + ud.map(function (o) { return '<li class="' + (o.ok ? "ja" : "nej") + '">' + logo(o.rk, 0.72) + "</li>"; }).join("") + "</ul>" +
+      '<div class="sc-slut">' + (b ? '<div class="sc-b"><div class="sc-l">' + logo(b, 1) + '</div><div class="sc-m"><span>Billigst af dem, der passer</span><b>' + esc(b.getAttribute("data-navn")) + "</b><small>" + esc(b.querySelector(".tek").textContent) + " · " + kr(+b.getAttribute("data-ned")) + "/" + kr(+b.getAttribute("data-op")) + ' Mbit/s</small></div><div class="sc-p"><b class="tal">' + kr(+b.getAttribute("data-aar")) + ' kr.</b><small>første år</small></div><div class="sc-k">' + (k ? k.outerHTML : "") + (prov ? "<small>" + esc(prov.textContent) + "</small>" : "") + "</div></div>" : '<p class="sc-ingen">Ingen af tilbuddene her passer til teknologierne på adressen.</p>') +
+      '<p class="sc-f">' + (n ? '<a href="#' + sek.id + '">Se de ' + n + " tilbud</a>" : "") + '<a href="/#adr=' + encodeURIComponent(felt.value) + '">Se hele adressen</a>' + (n ? "<span>Udbyderen skal bekræfte, at den kan levere.</span>" : "") + '</p></div></div></div>';
+    res.hidden = false;
+    var sc = res.firstChild, tk = sc.querySelectorAll(".sc-tk li"), ul = sc.querySelectorAll(".sc-ud li"), stang = sc.querySelector(".sc-bar i"), t1 = sc.querySelector(".sc-t"), t2 = sc.querySelector(".sc-n");
+    var alt = tk.length + ul.length, talt = 0, flade = top5 || sek.querySelector(".tilbud");
+    function slut() {
+      t1.textContent = antal + " af 5 teknologier på " + gade(); t2.textContent = n + " af " + alle + " tilbud passer";
+      stang.style.width = "100%"; sc.classList.add("faerdig"); felt0.classList.remove("scanner"); res.removeAttribute("aria-busy");
+      flade.classList.remove("scannes");
+      if (stille) return;
+      window.bboSaetAdr(f, gade());
+      flade.classList.remove("scannet"); void flade.offsetWidth; flade.classList.add("scannet");
+    }
+    /* Rul, så hele scanningen kan ses, men lad adressefeltet blive på skærmen. */
+    if (!stille) {
+      var bund = res.getBoundingClientRect().bottom - window.innerHeight + 16, op = felt0.getBoundingClientRect().top - 84;
+      if (bund > 0 && op > 0) window.scrollBy({ top: Math.min(bund, op), behavior: reduceretBev ? "auto" : "smooth" });
+    }
+    if (stille || reduceretBev) { tk.forEach(function (x) { x.classList.add("ok"); }); return slut(); }
+    felt0.classList.add("scanner"); flade.classList.add("scannes"); res.setAttribute("aria-busy", "true");
+    t2.textContent = "Slår op i Bredbåndskortlægningen";
+    trin(id, 210, tk.length, function (i) {
+      if (i) tk[i - 1].classList.remove("nu"); tk[i].classList.add("ok", "nu"); stang.style.width = 100 * (i + 1) / alt + "%";
+    }, function () {
+      tk[tk.length - 1].classList.remove("nu"); sc.classList.add("trin2");
+      trin(id, Math.min(110, 1500 / ul.length), ul.length, function (i) {
+        talt += ud[i].alle; ul[i].classList.add("ok"); stang.style.width = 100 * (tk.length + i + 1) / alt + "%";
+        t2.textContent = talt + " af " + alle + " tilbud tjekket";
+      }, function () { setTimeout(function () { if (id === scanNr) slut(); }, 350); });
+    });
+  }
+  if (tabel) document.addEventListener("bbo-adr", function (ev) {
+    if (!ev.detail) { scanNr++; res.hidden = true; felt0.classList.remove("valgt", "scanner"); }
+  });
+  /* Forsiden: resultatkortets linjer tændes én ad gangen, og søjlerne vokser frem. */
+  function scanKort(faerdig) {
+    var id = ++scanNr, rk = res.querySelectorAll(".tk-r"), t = res.querySelector(".svar-t"), tekst = t.textContent;
+    if (reduceretBev) return faerdig();
+    res.classList.add("scan"); felt0.classList.add("scanner"); res.setAttribute("aria-busy", "true"); t.textContent = "Scanner adressen";
+    setTimeout(function () {
+      trin(id, 300, rk.length, function (i) { if (i) rk[i - 1].classList.remove("nu"); rk[i].classList.add("ok", "nu"); }, function () {
+        rk[rk.length - 1].classList.remove("nu"); res.classList.remove("scan"); felt0.classList.remove("scanner"); res.removeAttribute("aria-busy"); t.textContent = tekst; faerdig();
+      });
+    }, 350);
   }
   instanser.push({
     felt: felt,
     modtag: function (tekst, v, f, h, d) {
       felt.value = tekst; valgt = v; vis([]);
       rod.querySelector(".adr-felt").classList.add("valgt");
-      if (tabel) tabelResultat(f, null); else resultat(f, h, d, true);
+      if (tabel) tabelResultat(f, true); else resultat(f, h, d, true);
     }
   });
 

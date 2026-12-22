@@ -298,7 +298,7 @@ def main():
         if [_h.unescape(x) for x in synlige_spm] != schema_spm:
             fejl.append(f"{url}: FAQ-schema svarer ikke til den synlige FAQ")
         # Sætninger, der går igen på tværs af sider (tabeller, fod og annonce tæller ikke)
-        ren = re.sub(r"<table.*?</table>|<footer.*?</footer>|<p class=\"annonce\".*?</p>|<nav.*?</nav>|<aside[^>]*data-fast.*?</aside>|<p class=\"byline\".*?</p>|<div class=\"chips\".*?</div>|<div class=\"vaerktoej\".*?</label></div>|<div class=\"vis-kun\".*?</div>|<p class=\"vd-k\".*?</p>|<div class=\"adr tab-adr\".*?</p></div>", " ", brod, flags=re.S)
+        ren = re.sub(r"<table.*?</table>|<footer.*?</footer>|<p class=\"annonce\".*?</p>|<nav.*?</nav>|<aside[^>]*data-fast.*?</aside>|<p class=\"byline\".*?</p>|<div class=\"chips\".*?</div>|<div class=\"vaerktoej\".*?</label></div>|<div class=\"vis-kun\".*?</div>|<p class=\"vd-k\".*?</p>|<div class=\"adr tab-adr\".*?<div class=\"tab-adr-res\"[^>]*></div></div>", " ", brod, flags=re.S)
         ren = re.sub(r"<[^>]+>", " ", ren)
         for st in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", ren)):
             st = st.strip()

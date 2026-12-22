@@ -1020,7 +1020,7 @@ def adr_felt(fid, eks=None, knap="Tjek adressen"):
 def tabel_adr(fid, tekst="Vis kun det, min adresse kan få", knap="Tjek"):
     lbl = f'<span class="tab-adr-l">{tekst}</span>' if tekst else ""
     return (f'<div class="adr tab-adr" data-mode="tabel">{lbl}{adr_felt(fid, knap=knap)}'
-            f'<p class="tab-adr-res" aria-live="polite" hidden></p></div>')
+            f'<div class="tab-adr-res" aria-live="polite" hidden></div></div>')
 
 
 def tek_start():

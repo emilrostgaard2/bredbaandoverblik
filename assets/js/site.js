@@ -135,9 +135,19 @@
     });
   });
 
-  /* Kaldes af adressetjekket med adressens profil. Returnerer tilbuddene, der passer, billigste først. */
-  window.bboSaetAdr = function (f) {
+  /* Tæl, hvad der passer, uden at ændre tabellen endnu. Bruges, mens scanningen kører. */
+  window.bboTaelAdr = function (f, sek) {
+    var gl = tilstand.f, res = { rader: [], alleRader: [] };
+    sek = sek || document.querySelector(".sammenligning"); if (!sek) return res;
     tilstand.f = f;
+    sek.querySelectorAll("tr[data-tilbud]").forEach(function (r) { res.alleRader.push(r); if (paaAdressen(r)) res.rader.push(r); });
+    tilstand.f = gl;
+    res.rader.sort(function (a, b) { return +a.getAttribute("data-aar") - +b.getAttribute("data-aar") || (+b.getAttribute("data-prov")) - (+a.getAttribute("data-prov")); });
+    return res;
+  };
+  /* Kaldes af adressetjekket med adressens profil. Returnerer tilbuddene, der passer, billigste først. */
+  window.bboSaetAdr = function (f, navn) {
+    tilstand.f = f; tilstand.navn = f ? navn || "" : "";
     var res = { rader: [], alleRader: [] };
     document.querySelectorAll(".sammenligning").forEach(function (sek, i) {
       var n = anvend(sek), rk = sek.querySelectorAll("tr[data-tilbud]"), tot = rk.length;
@@ -156,6 +166,7 @@
       bj.querySelector("button").onclick = function () { sek.setAttribute("data-alle", ""); window.bboSaetAdr(null); };
     });
     res.rader.sort(function (a, b) { return +a.getAttribute("data-aar") - +b.getAttribute("data-aar") || (+b.getAttribute("data-prov")) - (+a.getAttribute("data-prov")); });
+    document.dispatchEvent(new CustomEvent("bbo-adr", { detail: f }));
     return res;
   };
 
@@ -349,7 +360,15 @@
       window.bboVisKommune = function (p) {
         (pnData ? Promise.resolve(pnData) : fetch("/assets/daekning.json").then(function (r) { return r.json(); })).then(function (d) {
           pnData = d; var k = d[p] && d[p][0], q = hSti.filter(function (x) { return x.getAttribute("data-kom") === k; })[0];
-          if (q) { valgtK = q; skilt(q); }
+          if (!q) return;
+          valgtK = q; skilt(q);
+          var bb = q.getBBox();
+          hm.querySelectorAll(".hero-ping").forEach(function (x) { x.remove(); });
+          for (var i = 0; i < 3; i++) {
+            var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            c.setAttribute("cx", bb.x + bb.width / 2); c.setAttribute("cy", bb.y + bb.height / 2); c.setAttribute("r", 90);
+            c.setAttribute("class", "hero-ping"); c.style.animationDelay = i * 0.45 + "s"; hm.querySelector("svg").appendChild(c);
+          }
         }).catch(function () {});
       };
     }
@@ -374,7 +393,7 @@
     var t1 = document.getElementById("t1"), ol = document.querySelector("#top5 .hb-liste"), besked = document.getElementById("hb-besked");
     var rader = Array.prototype.slice.call(t1.querySelectorAll("tr[data-tilbud]"));
     function rang(n) {
-      return rader.map(function (r) { return { r: r, t: total(r, n) }; })
+      return rader.filter(paaAdressen).map(function (r) { return { r: r, t: total(r, n) }; })
         .sort(function (a, b) { return a.t - b.t || (+b.r.getAttribute("data-prov")) - (+a.r.getAttribute("data-prov")); });
     }
     var leder12 = rang(12)[0].r;
@@ -383,6 +402,7 @@
       document.querySelector("#top5 .hb-n").textContent = n;
       document.querySelectorAll("#top5 .hb-sl-p button").forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-m") === n); });
       var l = rang(n);
+      if (!l.length) { ol.innerHTML = ""; besked.textContent = "Ingen af tilbuddene passer til teknologierne på adressen."; return; }
       ol.innerHTML = l.slice(0, 5).map(function (x, i) {
         var r = x.r, lg = r.querySelector(".r-logo img"), a = r.querySelector(".r-knap a"), b = +r.getAttribute("data-binding");
         var k = a ? a.cloneNode(true) : null; if (k && k.classList.contains("knap-alm")) k.textContent = "Gå til " + r.getAttribute("data-udbyder");
@@ -399,6 +419,19 @@
       besked.textContent = t;
       besked.classList.toggle("skift-paa", lige.length > 1 || f.r !== leder12);
     }
+    /* Adresse valgt: top 5 og de tre nøgletal regnes om, så de kun bruger tilbud, der passer. */
+    var kpi = document.querySelector(".hb-kpi"), kpiStart = kpi && kpi.innerHTML, topH = document.querySelector("#top5 .hb-top"), topStart = topH.textContent;
+    document.addEventListener("bbo-adr", function (ev) {
+      var l = rang(12); leder12 = l.length ? l[0].r : null;
+      topH.textContent = ev.detail && tilstand.navn ? "Top 5 på " + tilstand.navn : topStart;
+      tegn(+sl.value);
+      if (!kpi) return;
+      if (!ev.detail || !l.length) { kpi.innerHTML = kpiStart; return; }
+      var min = function (fn) { return l.map(function (x) { return { r: x.r, v: fn(x.r) }; }).sort(function (a, b) { return a.v - b.v; })[0]; };
+      var a = min(function (r) { return +r.getAttribute("data-intro") || +r.getAttribute("data-pris"); }), b = min(function (r) { return +r.getAttribute("data-pris"); }), c = min(function (r) { return total(r, 24); });
+      kpi.innerHTML = [["Laveste intropris", a, "pr. md., "], ["Lavest bagefter", b, "pr. md., "], ["Billigst i 2 år", c, "i alt, "]].map(function (x) {
+        return "<div>" + x[0] + '<b class="tal">' + kr(x[1].v) + " kr.</b><span>" + x[2] + x[1].r.getAttribute("data-udbyder") + "</span></div>"; }).join("");
+    });
     var vent = null;
     sl.addEventListener("input", function () { tegn(+sl.value); clearTimeout(vent); vent = setTimeout(function () { if (window.bboPeriode) window.bboPeriode(t1, +sl.value); t1.querySelectorAll(".periode button").forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-p") === +sl.value); }); }, 250); });
     document.querySelectorAll("#top5 .hb-sl-p button").forEach(function (b) {

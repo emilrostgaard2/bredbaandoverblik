@@ -388,7 +388,7 @@ def billigt(c):
   <!--byline-->
  </div>
  <div class="hero-h hb-kort" id="top5">
-  <h2>Top 5 lige nu</h2>
+  <h2 class="hb-top">Top 5 lige nu</h2>
   <div class="hb-sl"><div class="hb-sl-v"><label for="hb-mdr">Så længe beholder jeg det</label><b><span class="hb-n tal">12</span> mdr.</b></div>
    <input id="hb-mdr" type="range" min="1" max="36" value="12" step="1" aria-describedby="hb-besked">
    <div class="hb-sl-p" role="group" aria-label="Vælg periode"><button type="button" data-m="6">6 mdr.</button><button type="button" data-m="12" class="on">1 år</button><button type="button" data-m="24">2 år</button><button type="button" data-m="36">3 år</button></div></div>
