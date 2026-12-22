@@ -1,5 +1,5 @@
 {
- "hentet": "2026-12-21",
+ "hentet": "2026-12-22",
  "abonnementer": [
   {
    "id": "bb-566679",
@@ -16,13 +16,13 @@
    "binding": 6,
    "seks_maaneder": 1674,
    "seks_maaneder_tilbud": 1194,
+   "data": null,
    "fordele": [
     "Inkl. trådløs router"
    ],
    "kampagnetekst": "99 kr/md første 3 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1697235821",
-   "link": "https://www.hiper.dk/bredbaand",
-   "data": null
+   "link": "https://go.adt242.com/t/t?a=1697235826&as=2102885611&t=2&tk=1&url=https://www.hiper.dk/bredbaand"
   },
   {
    "id": "bb-736470",
@@ -39,13 +39,13 @@
    "binding": 6,
    "seks_maaneder": 1794,
    "seks_maaneder_tilbud": 594,
+   "data": null,
    "fordele": [
     "Inkl. trådløs router"
    ],
    "kampagnetekst": "Fra 99 kr/md i 6 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1697235821",
-   "link": "https://www.hiper.dk/bredbaand",
-   "data": null
+   "link": "https://go.adt242.com/t/t?a=1697235826&as=2102885611&t=2&tk=1&url=https://www.hiper.dk/bredbaand"
   },
   {
    "id": "bb-319728",
@@ -62,14 +62,14 @@
    "binding": 6,
    "seks_maaneder": 1674,
    "seks_maaneder_tilbud": 954,
+   "data": null,
    "fordele": [
     "Inkl. 4G- lånerouter",
     "Streamingtjenester kan tilvælges"
    ],
    "kampagnetekst": "99 kr/md første 4 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1721073353",
-   "link": "https://www.telmore.dk/internet-5g-affiliate",
-   "data": null
+   "link": "https://on.telmore.dk/t/t?a=1721073357&as=2102885611&t=2&tk=1&url=https://www.telmore.dk/internet-5g-affiliate?utm_source=Adtraction&utm_medium=affiliate"
   },
   {
    "id": "bb-657087",
@@ -86,14 +86,14 @@
    "binding": 6,
    "seks_maaneder": 1914,
    "seks_maaneder_tilbud": 1034,
+   "data": null,
    "fordele": [
     "Inkl 5G lånerouter",
     "Tilvælg streamingtjenester"
    ],
    "kampagnetekst": "99 kr/md første 4 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1721073353",
-   "link": "https://www.telmore.dk/internet-5g-affiliate",
-   "data": null
+   "link": "https://on.telmore.dk/t/t?a=1721073357&as=2102885611&t=2&tk=1&url=https://www.telmore.dk/internet-5g-affiliate?utm_source=Adtraction&utm_medium=affiliate"
   },
   {
    "id": "bb-397480",
@@ -110,19 +110,19 @@
    "binding": 6,
    "seks_maaneder": 2192,
    "seks_maaneder_tilbud": 594,
+   "data": null,
    "fordele": [
     "Forsendelse 99 kr.",
     "Bedste wifi modem"
    ],
    "kampagnetekst": null,
    "logo_url": "https://adtraction.com/image.htm?imgId=1697234449",
-   "link": "https://yousee.dk/shop/internet",
-   "data": null
+   "link": "https://at.yousee.dk/t/t?a=1697234454&as=2102885611&t=2&tk=1&url=https://yousee.dk/shop/internet"
   },
   {
    "id": "bb-1239821",
    "udbyder": "callme",
-   "udbyder_navn": "CallMe",
+   "udbyder_navn": "Call me",
    "navn": "5G internet 500 GB",
    "teknologi": "5g",
    "ned": 1000,
@@ -134,6 +134,7 @@
    "binding": 6,
    "seks_maaneder": 1194,
    "seks_maaneder_tilbud": 894,
+   "data": 500,
    "fordele": [
     "Online på 5 min",
     "Inklusiv gratis lånerouter",
@@ -141,8 +142,7 @@
    ],
    "kampagnetekst": "99 kr/md første 3 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1694478776",
-   "link": "https://www.callme.dk/abonnementer/bredbaand/",
-   "data": 500
+   "link": "https://ion.callme.dk/t/t?a=1694478781&as=2102885611&t=2&tk=1&url=https://www.callme.dk/abonnementer/bredbaand/"
   },
   {
    "id": "bb-370680",
@@ -159,13 +159,13 @@
    "binding": 0,
    "seks_maaneder": 2094,
    "seks_maaneder_tilbud": 1494,
+   "data": null,
    "fordele": [
     "5G lånerouter"
    ],
    "kampagnetekst": "149 kr/md første 3 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1697234449",
-   "link": "https://yousee.dk/shop/internet/5g-internet",
-   "data": null
+   "link": "https://at.yousee.dk/t/t?a=1697234454&as=2102885611&t=2&tk=1&url=https://yousee.dk/shop/internet/5g-internet"
   },
   {
    "id": "bb-734340",
@@ -182,6 +182,7 @@
    "binding": 6,
    "seks_maaneder": 1794,
    "seks_maaneder_tilbud": 894,
+   "data": null,
    "fordele": [
     "Garanteret 900/900",
     "Wifi 6",
@@ -189,8 +190,7 @@
    ],
    "kampagnetekst": "Fra 149 kr/md i 6 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1832135798",
-   "link": "https://bornfiber.dk/",
-   "data": null
+   "link": "https://pin.bornfiber.dk/t/t?a=1832135802&as=2102885611&t=2&tk=1&url=https://bornfiber.dk/"
   },
   {
    "id": "bb-895935",
@@ -207,19 +207,19 @@
    "binding": 6,
    "seks_maaneder": 1734,
    "seks_maaneder_tilbud": 894,
+   "data": null,
    "fordele": [
     "En fremtidssikret forbindelse",
     "Wifi 6"
    ],
    "kampagnetekst": "Fra 149 kr/md første 6 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1832135798",
-   "link": "https://bornfiber.dk/",
-   "data": null
+   "link": "https://pin.bornfiber.dk/t/t?a=1832135802&as=2102885611&t=2&tk=1&url=https://bornfiber.dk/"
   },
   {
    "id": "bb-12384324",
    "udbyder": "3",
-   "udbyder_navn": "3 Internet",
+   "udbyder_navn": "3",
    "navn": "5G internet",
    "teknologi": "5g",
    "ned": 950,
@@ -231,6 +231,7 @@
    "binding": 6,
    "seks_maaneder": 1794,
    "seks_maaneder_tilbud": 894,
+   "data": "fri",
    "fordele": [
     "Gratis oprettelse",
     "Gratis lånerouter - Ubegrænset data",
@@ -238,8 +239,7 @@
    ],
    "kampagnetekst": "149 kr/md første 6 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1888318376",
-   "link": "https://www.3.dk/internet/3internet/kampagne",
-   "data": "fri"
+   "link": "https://pin.3.dk/t/t?a=1888318380&as=2102885611&t=2&tk=1&url=https://www.3.dk/internet/3internet/kampagne"
   },
   {
    "id": "bb-125052",
@@ -256,6 +256,7 @@
    "binding": 6,
    "seks_maaneder": 1674,
    "seks_maaneder_tilbud": 1074,
+   "data": "fri",
    "fordele": [
     "Adgang til fordelsklubben OiSTER+",
     "Fri data",
@@ -263,8 +264,7 @@
    ],
    "kampagnetekst": "179 kr/md første 9 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1666103636",
-   "link": "https://www.oister.dk/internet/5g/",
-   "data": "fri"
+   "link": "https://go.adt284.net/t/t?a=1666103641&as=2102885611&t=2&tk=1&url=https://www.oister.dk/internet/5g/"
   },
   {
    "id": "bb-12546",
@@ -281,19 +281,19 @@
    "binding": 6,
    "seks_maaneder": 1794,
    "seks_maaneder_tilbud": 1074,
+   "data": null,
    "fordele": [
     "Danmarks bedste 5G dækning fra TDC NET",
     "Inkl gratis lånerouter"
    ],
    "kampagnetekst": "179 kr/md første 6 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1700040942",
-   "link": "https://eesy.dk/rabat/5g-internet",
-   "data": null
+   "link": "https://on.eesy.dk/t/t?a=1700040947&as=2102885611&t=2&tk=1&url=https://eesy.dk/rabat/5g-internet"
   },
   {
    "id": "bb-123982",
    "udbyder": "callme",
-   "udbyder_navn": "CallMe",
+   "udbyder_navn": "Call me",
    "navn": "5G internet 1000 GB",
    "teknologi": "5g",
    "ned": 1000,
@@ -305,6 +305,7 @@
    "binding": 6,
    "seks_maaneder": 1674,
    "seks_maaneder_tilbud": 1134,
+   "data": 1000,
    "fordele": [
     "Online på 5 min",
     "Inklusiv gratis lånerouter",
@@ -312,8 +313,7 @@
    ],
    "kampagnetekst": "189 kr/md første 6 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1694478776",
-   "link": "https://www.callme.dk/abonnementer/bredbaand/",
-   "data": 1000
+   "link": "https://ion.callme.dk/t/t?a=1694478781&as=2102885611&t=2&tk=1&url=https://www.callme.dk/abonnementer/bredbaand/"
   },
   {
    "id": "bb-219501",
@@ -330,13 +330,13 @@
    "binding": 6,
    "seks_maaneder": 1794,
    "seks_maaneder_tilbud": 1293,
+   "data": null,
    "fordele": [
     "Inkl. router"
    ],
    "kampagnetekst": "Spar 100 kr/md i 6 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1666136298",
-   "link": "https://shop.norlys.dk/internet/",
-   "data": null
+   "link": "https://to.norlys.dk/t/t?a=1666136303&as=2102885611&t=2&tk=1&url=https://shop.norlys.dk/internet/"
   },
   {
    "id": "bb-878086",
@@ -353,13 +353,13 @@
    "binding": 6,
    "seks_maaneder": 1794,
    "seks_maaneder_tilbud": 1284,
+   "data": null,
    "fordele": [
     "Inkl. router"
    ],
    "kampagnetekst": "Spar 100 kr/md i 6 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1666136298",
-   "link": "https://shop.norlys.dk/internet/5g-internet/",
-   "data": null
+   "link": "https://to.norlys.dk/t/t?a=1666136303&as=2102885611&t=2&tk=1&url=https://shop.norlys.dk/internet/5g-internet/"
   },
   {
    "id": "bb-8780862",
@@ -376,13 +376,13 @@
    "binding": 6,
    "seks_maaneder": 1914,
    "seks_maaneder_tilbud": 1314,
+   "data": null,
    "fordele": [
     "Inkl. router"
    ],
    "kampagnetekst": "Spar 100 kr/md i 6 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1666136298",
-   "link": "https://shop.norlys.dk/internet/",
-   "data": null
+   "link": "https://to.norlys.dk/t/t?a=1666136303&as=2102885611&t=2&tk=1&url=https://shop.norlys.dk/internet/"
   },
   {
    "id": "bb-717980",
@@ -399,14 +399,14 @@
    "binding": 0,
    "seks_maaneder": 1374,
    "seks_maaneder_tilbud": null,
+   "data": 1000,
    "fordele": [
     "4G netværk",
     "1000 GB data"
    ],
    "kampagnetekst": null,
    "logo_url": "https://adtraction.com/image.htm?imgId=1666106716",
-   "link": "https://www.dukatale.dk/internetabonnementer",
-   "data": 1000
+   "link": "https://ion.dukatale.dk/t/t?a=1666106721&as=2102885611&t=2&tk=1&url=https://www.dukatale.dk/internetabonnementer"
   },
   {
    "id": "bb-437571",
@@ -423,14 +423,14 @@
    "binding": 0,
    "seks_maaneder": 1494,
    "seks_maaneder_tilbud": null,
+   "data": "fri",
    "fordele": [
     "5G netværk",
     "Fri data"
    ],
    "kampagnetekst": null,
    "logo_url": "https://adtraction.com/image.htm?imgId=1666106716",
-   "link": "https://www.dukatale.dk/internetabonnementer",
-   "data": "fri"
+   "link": "https://ion.dukatale.dk/t/t?a=1666106721&as=2102885611&t=2&tk=1&url=https://www.dukatale.dk/internetabonnementer"
   },
   {
    "id": "bb-1238431",
@@ -447,14 +447,14 @@
    "binding": 0,
    "seks_maaneder": 2514,
    "seks_maaneder_tilbud": 2064,
+   "data": null,
    "fordele": [
     "Ingen binding",
     "Gratis oprettelse"
    ],
    "kampagnetekst": "Spar 150 kr/md første 3 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1693093220",
-   "link": "https://www.ewii.dk/privat/internet/",
-   "data": null
+   "link": "https://go.ewii.dk/t/t?a=1693093225&as=2102885611&t=2&tk=1&url=https://www.ewii.dk/privat/internet/"
   },
   {
    "id": "bb-153570",
@@ -471,14 +471,14 @@
    "binding": 6,
    "seks_maaneder": 2672,
    "seks_maaneder_tilbud": 1674,
+   "data": null,
    "fordele": [
     "Forsendelse 99 kr.",
     "Homebox - trådløst modem med indbygget router"
    ],
    "kampagnetekst": "spar 100 kr/md første 6 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1697234449",
-   "link": "https://yousee.dk/shop/internet/",
-   "data": null
+   "link": "https://at.yousee.dk/t/t?a=1697234454&as=2102885611&t=2&tk=1&url=https://yousee.dk/shop/internet/"
   },
   {
    "id": "bb-622126",
@@ -495,6 +495,7 @@
    "binding": 0,
    "seks_maaneder": 1794,
    "seks_maaneder_tilbud": null,
+   "data": null,
    "fordele": [
     "Ingen binding",
     "Inkl gratis oprettelse",
@@ -502,8 +503,7 @@
    ],
    "kampagnetekst": null,
    "logo_url": "https://adtraction.com/image.htm?imgId=1693093220",
-   "link": "https://www.ewii.dk/privat/internet/",
-   "data": null
+   "link": "https://go.ewii.dk/t/t?a=1693093225&as=2102885611&t=2&tk=1&url=https://www.ewii.dk/privat/internet/"
   },
   {
    "id": "bb-123843",
@@ -520,14 +520,14 @@
    "binding": 0,
    "seks_maaneder": 2034,
    "seks_maaneder_tilbud": null,
+   "data": null,
    "fordele": [
     "Ingen binding",
     "Gratis oprettelse"
    ],
    "kampagnetekst": null,
    "logo_url": "https://adtraction.com/image.htm?imgId=1693093220",
-   "link": "https://www.ewii.dk/privat/internet/",
-   "data": null
+   "link": "https://go.ewii.dk/t/t?a=1693093225&as=2102885611&t=2&tk=1&url=https://www.ewii.dk/privat/internet/"
   }
  ]
 }
