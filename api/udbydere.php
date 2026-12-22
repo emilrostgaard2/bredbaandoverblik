@@ -14,11 +14,11 @@ header('X-Robots-Tag: noindex');
 
 function svar(int $kode, array $data): void { http_response_code($kode); echo json_encode($data, JSON_UNESCAPED_UNICODE); exit; }
 
-// Findes config.php, spørges API'et direkte. Ellers hentes styrelsens svar gennem Emils egen side internetudbydere.nu,
-// som allerede har et bruger-id. Nøglen kommer altså hverken i dette lager eller i browseren.
+// Bruger-id'et ligger i config.php, som deploy-workflowet skriver fra GitHub-secret TJEKDITNET_UID. Den er ikke i git.
 $TJEKDITNET_UID = '';
 $cfg = __DIR__ . '/config.php';
 if (is_file($cfg)) require $cfg;
+if ($TJEKDITNET_UID === '') svar(503, ['fejl' => 'ikke sat op']);
 
 $id = strtolower((string)($_POST['id'] ?? $_GET['id'] ?? ''));
 if (!preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/', $id)) svar(400, ['fejl' => 'ugyldigt id']);
@@ -41,9 +41,8 @@ foreach (glob($mappe . '/ip-*') ?: [] as $f) { if (filemtime($f) < time() - 120)
 $cf = $mappe . '/a-' . $id . '.json';
 if (is_file($cf) && filemtime($cf) > time() - 7 * 86400) { echo file_get_contents($cf); exit; }
 
-$url = $TJEKDITNET_UID !== ''
-     ? 'https://tjekditnet.dk/pls/wopdprod/tdn_feed_provider?uid=' . rawurlencode($TJEKDITNET_UID) . '&adgadrid=' . rawurlencode($id) . '&format=xml'
-     : 'https://internetudbydere.nu/api/tjek.php?raa=1&id=' . rawurlencode($id);
+$url = 'https://tjekditnet.dk/pls/wopdprod/tdn_feed_provider?uid=' . rawurlencode($TJEKDITNET_UID)
+     . '&adgadrid=' . rawurlencode($id) . '&format=xml';
 $xml = false;
 if (function_exists('curl_init')) {
     $c = curl_init($url);

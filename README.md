@@ -39,7 +39,7 @@ secret `ADTRACTION_CHANNEL_ID`, og så bruges den i stedet uden andre ændringer
 ## Adressedata
 `adressedata.yml` henter Bredbåndskortlægningen, bygger `assets/adr/` (ikke i git) og uploader den.
 Tjekditnet.dk må ikke scrapes. Udbydere pr. adresse slås op ét ad gangen af `api/udbydere.php`:
-gennem internetudbydere.nu/api/tjek.php, eller direkte hos styrelsen, hvis secret `TJEKDITNET_UID` findes.
+direkte hos Digitaliseringsstyrelsen med secret `TJEKDITNET_UID`. Uden den vises resultatet uden udbydere.
 `"tjekditnet_api": false` i `data/site.json` slår det fra.
 
 ## Secrets

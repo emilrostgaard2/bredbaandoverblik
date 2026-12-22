@@ -31,8 +31,6 @@ jobs:
         run: pip install -q pillow
 
       - name: Byg siderne
-        env:
-          HAR_UID: ${{ secrets.TJEKDITNET_UID != '' }}
         run: python3 _build/build.py
 
       - name: Validér
@@ -43,7 +41,7 @@ jobs:
           UID_: ${{ secrets.TJEKDITNET_UID }}
         run: |
           if [ -n "$UID_" ]; then
-            printf '<?php\n$TJEKDITNET_UID = %s;\n' "$(python3 -c 'import json,os;print(json.dumps(os.environ["UID_"]))')" > api/config.php
+            printf '<?php\n$TJEKDITNET_UID = %s;\n' "$(python3 -c 'import json,os;print(json.dumps(os.environ["UID_"].strip()))')" > api/config.php
           fi
 
       - name: Upload med lftp
