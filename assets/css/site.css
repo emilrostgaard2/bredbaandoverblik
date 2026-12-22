@@ -689,3 +689,8 @@ button.knap{font-family:inherit;border:0;cursor:pointer}button.knap-alm{border:1
 .dkort-fig svg{max-height:640px}
 .fb-liste li{max-width:none}.pa-g:not(:has(> :nth-child(2))){grid-template-columns:1fr}
 @media (max-width:760px){.tek-t th:nth-child(5),.tek-t td:nth-child(5){display:none}.pr-t th[scope=row]{min-width:92px}.pr-t td{white-space:nowrap}}
+/* Smalle mobiler og små bærbare: intet må gøre siden bredere end skærmen */
+.tab-adr>*{min-width:0}
+@media (max-width:760px){.tab-adr,.hero-b .tab-adr{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:340px){.matrix th,.matrix td{padding-left:3px!important;padding-right:3px!important;font-size:12px}}
+@media (min-width:981px) and (max-width:1150px){.sammenligning{padding-left:20px!important;padding-right:20px!important}.tilbud thead th,.tilbud tr[data-tilbud]>*{padding-left:7px;padding-right:7px}.r-knap .knap{padding-left:13px;padding-right:13px}}
