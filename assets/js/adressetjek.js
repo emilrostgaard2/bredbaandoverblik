@@ -3,7 +3,7 @@
       med et vejindeks pr. to bogstaver (/assets/adr/v/). Opslaget sker i browseren.
       Profil: [fiber ned, fiber op, kabel ned, kabel op, xDSL ned, mobil ned, mobil op, fast trådløst ned]
    2) Selskaber på adressen (når data-api="1"): adressens id sendes til /api/udbydere.php, som
-      spørger Digitaliseringsstyrelsens officielle API. Ingen scraping. */
+      spørger Digitaliseringsstyrelsens officielle API, ét opslag pr. valgt adresse. Ingen scraping. */
 (function () {
 var cache = {};
 var instanser = [];
@@ -245,7 +245,7 @@ function init(rod) {
   /* Udbydere uden priser i tabellen. Kendes listen for adressen, vises kun dem, der står på den. */
   function udenHer(lev) {
     if (!lev) return uden;
-    var n = []; Object.keys(lev).forEach(function (k) { n = n.concat(lev[k].map(navnNoegle)); });
+    var n = []; ["fiber", "coax", "dsl"].forEach(function (k) { if (lev[k]) n = n.concat(lev[k].map(navnNoegle)); });
     return uden.filter(function (x) { return n.some(function (y) { return y.indexOf(navnNoegle(x.n)) === 0; }); });
   }
   function udbydere(r, lev) {
@@ -441,16 +441,17 @@ function init(rod) {
     var opslag = hent("/assets/adr/i/" + v.p + ".json").then(function (ids) {
       var id = uuid(((ids && ids[v.vej]) || "").split(" ")[h.i] || "");
       if (!id) throw new Error("id");
-      return fetch("/api/udbydere.php?id=" + id);
+      return fetch("/api/udbydere.php", { method: "POST", body: new URLSearchParams({ id: id }) });   // POST, så adressens id ikke havner i serverens log
     }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       var lev = {}, n = 0;
       Object.keys(d.pr_teknologi || {}).forEach(function (t) {
         var k = /fiber/i.test(t) ? "fiber" : /kabel|coax/i.test(t) ? "coax" : /dsl/i.test(t) ? "dsl" : null;
         if (k && d.pr_teknologi[t].length) { lev[k] = d.pr_teknologi[t]; n++; }
       });
+      if (n && d.mobil) lev._mobil = d.mobil;
       return n ? lev : null;
     });
-    return Promise.race([opslag, new Promise(function (ok) { setTimeout(function () { ok(null); }, 6000); })]).catch(function () { return null; });
+    return Promise.race([opslag, new Promise(function (ok) { setTimeout(function () { ok(null); }, 8000); })]).catch(function () { return null; });
   }
   function slaaOp(f, h, d) {
     if (!api) return resultat(f, h, d, false, null);
@@ -459,14 +460,17 @@ function init(rod) {
     hentLev(v, h).then(function (lev) { if (id !== opslagId) return; ring.classList.remove("scanner"); resultat(f, h, d, false, lev); });
   }
   function selskaber(lev) {
-    var alle = {}; Object.keys(lev).forEach(function (k) { lev[k].forEach(function (n) { alle[navnNoegle(n)] = 1; }); });
+    var alle = {}, faste = ["fiber", "coax", "dsl"].filter(function (k) { return lev[k]; }), NET = { "tdc": "TDC NET", "3": "3", "telia-telenor": "Telia og Telenor" };
+    var net = Object.keys(lev._mobil || {}).sort(function (a, b) { return lev._mobil[b] - lev._mobil[a]; });
+    faste.forEach(function (k) { lev[k].forEach(function (n) { alle[navnNoegle(n)] = 1; }); });
     return '<div class="adr-selsk"><p><b>' + Object.keys(alle).length + " udbydere leverer fiber, kabel eller DSL på adressen</b></p>" +
       [["fiber", "Fiber"], ["coax", "Kabel"], ["dsl", "DSL"]].filter(function (x) { return lev[x[0]]; }).map(function (x) {
         return '<p class="sel-t">' + x[1] + '</p><ul class="adr-sel">' + lev[x[0]].map(function (n) {
           var a = navnNoegle(n), med = Array.prototype.some.call(document.querySelectorAll('tr[data-tilbud][data-t="' + x[0] + '"]'), function (r) { var u = navnNoegle(r.getAttribute("data-udbyder")); return a.indexOf(u) === 0 || u.indexOf(a) === 0; });
           return "<li" + (med ? ' class="med"' : "") + ">" + esc(n) + "</li>";
         }).join("") + "</ul>";
-      }).join("") + '<p class="lille">Kilde: Digitaliseringsstyrelsen, tjekditnet.dk. De blå har jeg priser fra. 5G og 4G står ikke på listen.</p></div>';
+      }).join("") + (net.length ? '<p class="sel-t">Mobilnettene, målt udendørs</p><ul class="adr-sel">' + net.map(function (k) { return "<li>" + esc(NET[k] || k) + ": " + kr(lev._mobil[k]) + " Mbit/s</li>"; }).join("") + "</ul>" : "") +
+      '<p class="lille">Kilde: Digitaliseringsstyrelsen, tjekditnet.dk. De blå har jeg priser fra.</p></div>';
   }
 
   /* Skrivemaskine i feltet, så det er tydeligt, hvad man skal gøre */

@@ -15,6 +15,6 @@
   "5g": "https://5goverblik.dk/",
   "mobil": "https://telemobil.dk/"
  },
- "tjekditnet_api": false,
+ "tjekditnet_api": true,
  "data_verificeret": true
 }

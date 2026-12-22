@@ -727,6 +727,8 @@ def om_siden(c):
            "<li><strong>Robot.</strong> Hver nat åbner et program de samme sider og ser efter, om tallene stadig står der. Kan de ikke genfindes i 14 dage, ryger tilbuddet ud.</li>"
            "<li><strong>Første år.</strong> Intropris gange kampagnemåneder, normalpris for resten og oprettelse oveni. Rabatter for at samle flere abonnementer er ikke med.</li>"
            f"<li><strong>Adresse.</strong> Hastighederne er fra {e(S['bbk']['kilde'])}. Fiber vises kun, hvis adressen kan få den hastighed, der sælges. Kabel, DSL og 5G sælges som »op til« og vises, når teknologien findes på adressen.</li>"
+           "<li><strong>Udbydere på adressen.</strong> Listen kommer fra udbydernes indberetninger til Digitaliseringsstyrelsen. Står en udbyder ikke på den, skjuler jeg dens tilbud på fiber, kabel og DSL. Nye net kan mangle, for der skal kun indberettes én gang om året.</li>"
+           "<li><strong>Andele.</strong> Procenterne er min egen optælling af adresserne i dataudtrækket. Styrelsens officielle dækningstal tæller kun adresser med bolig, sommerhus eller virksomhed, så de kan afvige.</li>"
            "<li><strong>Kommuner.</strong> Hvert postnummer tæller i den kommune, hvor de fleste af dets adresser ligger.</li></ol></section>"
            '<section class="boks-hvid" id="regler"><h2>Regler, jeg holder mig til</h2><ul><li>Kan jeg ikke dokumentere det, skriver jeg det ikke.</li><li>Jeg kårer ingen teknologi eller udbyder som den bedste. Jeg viser forskellen i tal.</li>'
            "<li>Udbydere, jeg ikke tjener på, vises på lige fod med de andre.</li><li>Jeg linker ikke til andre sammenligningssider end mine egne, og dem nævner jeg som mine.</li><li>Ingen opdigtede anmeldelser, stjerner eller tests.</li></ul></section>" + log_h +
@@ -738,7 +740,7 @@ def om_siden(c):
 
 def privatliv(c):
     S, e = c["SITE"], c["e"]
-    api = ("Når du vælger en adresse, sender din browser adressens id til vores server, som spørger Digitaliseringsstyrelsen, hvem der leverer dér. Svaret gemmes i højst syv dage uden din IP-adresse." if S.get("tjekditnet_api") else
+    api = ("Når du vælger en adresse, sender din browser adressens id til vores server. Den spørger Digitaliseringsstyrelsen, hvem der leverer dér, og bruger vores egen side internetudbydere.nu som mellemled. Svaret gemmes i syv dage uden din IP-adresse. For at bremse misbrug tæller vi opslag pr. IP-adresse i et par minutter, og dér står adressen ikke." if S.get("tjekditnet_api") else
            "Adresseopslaget foregår i din browser. Den henter en fil for dit postnummer, og vi får ikke at vide, hvilken adresse du vælger. Deler du et resultat, ligger adressen efter # i linket og bliver ikke sendt til serveren.")
     ind = (c["kort_svar"]("Vi sætter ingen cookies og bruger hverken statistik eller sporing på siden. Klikker du videre til en udbyder, gælder udbyderens egne regler.") +
            '<section class="boks-hvid"><h2>Dataansvarlig</h2>' + _p(f"{e(S['firma'])} ved {e(S['ejer'])}, CVR {S['cvr']}. Skriv til {e(S['kontakt'])}, hvis du har spørgsmål om privatliv.") + "</section>"
