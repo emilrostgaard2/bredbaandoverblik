@@ -1,0 +1,16 @@
+{
+ "koert": "2026-12-23",
+ "bekraeftet": 14,
+ "forlaenget": 14,
+ "afvigelser": [],
+ "kunne_ikke_laeses": [
+  {
+   "url": "https://www.ewii.dk/privat/internet/",
+   "besked": "robots.txt siger nej"
+  },
+  {
+   "url": "https://www.ewii.dk/privat/internet/fibernet/fibernet-priser/",
+   "besked": "robots.txt siger nej"
+  }
+ ]
+}
