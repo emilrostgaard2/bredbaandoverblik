@@ -7349,6 +7349,165 @@
 "udbyder": "ewii"
 }
 }
+},
+{
+"dato": "2026-12-24",
+"priser": {
+"bb-566679": {
+"pris": 299,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "hiper"
+},
+"bb-736470": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "hiper"
+},
+"bb-319728": {
+"pris": 279,
+"intro": 99,
+"mdr": 4,
+"tek": "4g",
+"udbyder": "telmore"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"tek": "5g",
+"udbyder": "telmore"
+},
+"bb-397480": {
+"pris": 299,
+"intro": 99,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "yousee"
+},
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"tek": "5g",
+"udbyder": "yousee"
+},
+"bb-734340": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-895935": {
+"pris": 289,
+"intro": 149,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "bornfiber"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "3"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 9,
+"tek": "5g",
+"udbyder": "oister"
+},
+"bb-12546": {
+"pris": 299,
+"intro": 179,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "eesy"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "callme"
+},
+"bb-219501": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "coax",
+"udbyder": "norlys"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"tek": "5g",
+"udbyder": "norlys"
+},
+"bb-8780862": {
+"pris": 319,
+"intro": 219,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "norlys"
+},
+"bb-717980": {
+"pris": 229,
+"intro": null,
+"mdr": 0,
+"tek": "4g",
+"udbyder": "duka"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"tek": "5g",
+"udbyder": "duka"
+},
+"bb-1238431": {
+"pris": 419,
+"intro": 269,
+"mdr": 3,
+"tek": "fiber",
+"udbyder": "ewii"
+},
+"bb-153570": {
+"pris": 379,
+"intro": 279,
+"mdr": 6,
+"tek": "fiber",
+"udbyder": "yousee"
+},
+"bb-622126": {
+"pris": 299,
+"intro": null,
+"mdr": 0,
+"tek": "coax",
+"udbyder": "ewii"
+},
+"bb-123843": {
+"pris": 319,
+"intro": null,
+"mdr": 0,
+"tek": "fiber",
+"udbyder": "ewii"
+}
+}
 }
 ]
 }
