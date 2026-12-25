@@ -21,8 +21,8 @@
    "provision": false,
    "kilde": "waoo.dk",
    "url": "https://www.waoo.dk/privat/fibernet/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "robot_tekst": [
     "100/100",
     "359"
@@ -49,8 +49,8 @@
    "provision": false,
    "kilde": "waoo.dk",
    "url": "https://www.waoo.dk/privat/fibernet/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "robot_tekst": [
     "500/500",
     "379"
@@ -77,8 +77,8 @@
    "provision": false,
    "kilde": "waoo.dk",
    "url": "https://www.waoo.dk/privat/fibernet/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "robot_tekst": [
     "1000/1000",
     "399"
@@ -107,8 +107,8 @@
    "provision": false,
    "kilde": "fastspeed.dk",
    "url": "https://fastspeed.dk/fibernet/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "robot_tekst": [
     "1000/1000",
     "99 kr",
@@ -143,8 +143,8 @@
     "99 kr",
     "249 kr"
    ],
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "aflaest_af": "robot"
   },
   {
@@ -173,8 +173,8 @@
     "1000/500",
     "319"
    ],
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "aflaest_af": "robot"
   },
   {
@@ -203,8 +203,8 @@
     "249",
     "398"
    ],
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "aflaest_af": "robot"
   }
  ],
@@ -241,8 +241,8 @@
    },
    "kilde": "hiper.dk",
    "url": "https://www.hiper.dk/bredbaand",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "note": "Feedet siger 299 kr. Hipers egen prisliste starter ved 329 kr. for 1.000 Mbit/s på fiber, og det laveste tal i kampagneboksen hører til 100 Mbit/s.",
    "robot_tekst": [
     "GlobalConnect",
@@ -262,8 +262,8 @@
    "note": "Feedet siger 9 mdr. til 179 kr. Siden siger 10 mdr. Tilbuddet gælder t.o.m. 4. januar 2027.",
    "kilde": "oister.dk",
    "url": "https://www.oister.dk/internet/5g/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "robot_tekst": [
     "Første 10 mdr",
     "279"
@@ -284,8 +284,8 @@
    "note": "Feedet siger 179 kr. i 6 mdr. og 299 kr. derefter. Siden siger 99 kr. i 3 mdr., derefter 319 kr., mindstepris 1.254 kr., ubegrænset data.",
    "kilde": "eesy.dk",
    "url": "https://eesy.dk/rabat/5g-internet",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "robot_tekst": [
     "Første 3 mdr",
     "Herefter 319"
@@ -305,8 +305,8 @@
    "note": "Feedet siger 199 kr. i 6 mdr. og 99 kr. i oprettelse. Siden siger 229 kr. i 12 mdr., gratis oprettelse, mindstepris 1.374 kr. Gælder t.o.m. 31.1.2027.",
    "kilde": "shop.norlys.dk",
    "url": "https://shop.norlys.dk/internet/5g-internet/",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "robot_tekst": [
     "229 kr./md. i 12 mdr",
     "Min. pris i 6 mdr. 1.374"
@@ -328,8 +328,8 @@
    "note": "Feedet siger 99 kr. i 3 mdr. og 200/100 Mbit/s. Siden siger 199 kr. i 6 mdr., op til 1000/100 Mbit/s, fri data, mindstepris 1.194 kr.",
    "kilde": "hiper.dk",
    "url": "https://www.hiper.dk/bredbaand",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "robot_tekst": [
     "Min. pris 6 mdr. til 1.194",
     "Op til 1000/100"
@@ -347,8 +347,8 @@
    "note": "Feedet nævner ikke datagrænsen. Siden siger fri data, 99 kr. i 4 mdr., derefter 319 kr., mindstepris 1.034 kr.",
    "kilde": "telmore.dk",
    "url": "https://www.telmore.dk/internet-5g-affiliate",
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "robot_tekst": [
     "Fri Data",
     "319 kr./md"
@@ -393,8 +393,8 @@
     "2000/500",
     "299"
    ],
-   "aflaest": "2026-12-24",
-   "udloeber": "2027-01-07",
+   "aflaest": "2026-12-25",
+   "udloeber": "2027-01-08",
    "aflaest_af": "robot"
   }
  ]
