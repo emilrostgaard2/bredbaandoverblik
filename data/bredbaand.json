@@ -1,5 +1,5 @@
 {
- "hentet": "2026-12-27",
+ "hentet": "2026-12-28",
  "abonnementer": [
   {
    "id": "bb-566679",
@@ -217,31 +217,6 @@
    "link": "https://pin.bornfiber.dk/t/t?a=1832135802&as=2102885611&t=2&tk=1&url=https://bornfiber.dk/"
   },
   {
-   "id": "bb-12384324",
-   "udbyder": "3",
-   "udbyder_navn": "3",
-   "navn": "5G internet",
-   "teknologi": "5g",
-   "ned": 950,
-   "op": 90,
-   "pris": 299,
-   "intro_pris": 149,
-   "intro_mdr": 6,
-   "oprettelse": 0,
-   "binding": 6,
-   "seks_maaneder": 1794,
-   "seks_maaneder_tilbud": 894,
-   "data": "fri",
-   "fordele": [
-    "Gratis oprettelse",
-    "Gratis lånerouter - Ubegrænset data",
-    "30 dages tilfredshedsgaranti"
-   ],
-   "kampagnetekst": "149 kr/md første 6 mdr",
-   "logo_url": "https://adtraction.com/image.htm?imgId=1888318376",
-   "link": "https://pin.3.dk/t/t?a=1888318380&as=2102885611&t=2&tk=1&url=https://www.3.dk/internet/3internet/kampagne"
-  },
-  {
    "id": "bb-125052",
    "udbyder": "oister",
    "udbyder_navn": "Oister",
@@ -360,6 +335,31 @@
    "kampagnetekst": "Spar 100 kr/md i 6 mdr",
    "logo_url": "https://adtraction.com/image.htm?imgId=1666136298",
    "link": "https://to.norlys.dk/t/t?a=1666136303&as=2102885611&t=2&tk=1&url=https://shop.norlys.dk/internet/5g-internet/"
+  },
+  {
+   "id": "bb-12384324",
+   "udbyder": "3",
+   "udbyder_navn": "3",
+   "navn": "5G internet",
+   "teknologi": "5g",
+   "ned": 950,
+   "op": 90,
+   "pris": 299,
+   "intro_pris": 199,
+   "intro_mdr": 12,
+   "oprettelse": 0,
+   "binding": 6,
+   "seks_maaneder": 1794,
+   "seks_maaneder_tilbud": 1194,
+   "data": "fri",
+   "fordele": [
+    "Gratis oprettelse",
+    "Gratis lånerouter - Ubegrænset data",
+    "30 dages tilfredshedsgaranti"
+   ],
+   "kampagnetekst": "199 kr/md første 12 mdr",
+   "logo_url": "https://adtraction.com/image.htm?imgId=1888318376",
+   "link": "https://pin.3.dk/t/t?a=1888318380&as=2102885611&t=2&tk=1&url=https://www.3.dk/internet/3internet/"
   },
   {
    "id": "bb-8780862",
